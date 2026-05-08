@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base | Arnold Standard Surface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'es',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Toggle for Mobile -->
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        
+        <div id="google_translate_element" style="display:none;"></div>
+        
+        <nav class="sidebar"><h2>Standard Surface</h2><ul><li><a href="index.html" >Standard Surface</a></li><li><a href="base.html" class="active">Base</a></li><li><a href="specular.html" >Specular</a></li><li><a href="transmission.html" >Transmission</a></li><li><a href="subsurface.html" >Subsurface</a></li><li><a href="coat.html" >Coat</a></li><li><a href="sheen.html" >Sheen</a></li><li><a href="emission.html" >Emission</a></li><li><a href="thinfilm.html" >Thin Film</a></li><li><a href="geometry.html" >Geometry</a></li><li><a href="matte.html" >Matte</a></li><li><a href="aovs_id.html" >AOVs (ID)</a></li><li><a href="advanced.html" >Advanced</a></li><li><a href="bump_normal.html" >Bump and Normal Mapping</a></li><li><a href="specular_brdf.html" >Specular BRDF</a></li></ul></nav>
+        
+        <main class="content">
+            <div class="content-wrapper">
+                <div id="ui-header-area"><div data-athena-component="Header"><header role="banner">
+<ul id="ui-user-area">
+<li class="ui-nav-home"><a rel="home" href="."><span class="button-text">Help Home</span></a></li><li class="ui-nav-identity"><div data-athena-component="Auth"><button type="button" class="ui-identity-sign-in">Sign In</button></div></li><li class="ui-nav-language"><div data-athena-component="LanguageSelector"><div class="ui-dropdown" data-value="ENU">
+<div class="ui-dropdown__trigger" role="button" aria-haspopup="true" aria-expanded="false" tabindex="0"><span>English (US)</span></div>
+<ol role="listbox" class="ui-dropdown__list" hidden="" aria-hidden="true" tabindex="-1"><li data-index="0" role="option" data-item-value="ENU" tabindex="0" aria-selected="true">English (US)</li><li data-index="1" role="option" data-item-value="CHS" tabindex="0">简体中文</li><li data-index="2" role="option" data-item-value="JPN" tabindex="0">日本語</li></ol></div></div></li></ul>
+<div id="ui-header">
+<div class="ui-product-title"><a rel="home" href="."><img src="images/product-title.png" alt=""></a></div></div>
+<div id="ui-search-field"><div data-athena-component="SearchField"><form class="ui-search-field ui-dropdown" method="GET" action="." role="search">
+<input type="text" name="query" aria-label="Search" placeholder="Enter a keyword" class="ui-dropdown__trigger" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" spellcheck="true">
+<button aria-label="Submit" type="submit" tabindex="-1"></button>
+<button aria-label="Clear" type="reset" tabindex="-1"></button><div class="ui-dropdown__list" role="listbox" hidden="" aria-hidden="true"><ol tabindex="-1"></ol></div></form></div></div></header></div></div><section id="ui-main-area" class="browser">
+<div id="ui-content-area" role="main" class=""><div data-athena-component="ContentPane"><div class="ui-content-panel" role="tabpanel" aria-hidden="false" tabindex="-1">
+<div class="toc ui-sidebar"><div data-athena-component="TableOfContents" class="sidebar-panel-container"><div class="ui-contents-panel ui-tab-panel"><button class="ui-sidebar-toggle ui-smallscreen" aria-label="Toggle sidebar" tabindex="-1"></button>
+<div class="node-tree-overflow" tabindex="-1">
+<div class="node-tree-container" role="navigation"><ul class="node-tree" role="tree" tabindex="-1"><li class="node-tree-item" aria-expanded="true" data-id="AR-Core_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold User Guide</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" data-id="arnold_user_guide_ac_arnold_user_guide_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_arnold_user_guide_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_arnold_user_guide_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_arnold_user_guide_html">Arnold User Guide</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_whats_new_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_whats_new_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_whats_new_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_whats_new_html">What's New in Arnold</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_core_rendering_ac_flow_render_toc_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_core_rendering_ac_flow_render_toc_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_core_rendering_ac_flow_render_toc_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_rendering_ac_flow_render_toc_html">Flow Render Tech Preview</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_release_notes_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_release_notes_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_release_notes_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_release_notes_html">Release Notes</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_system_requirements_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_system_requirements_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_system_requirements_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_system_requirements_html">System Requirements</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_download_arnold_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_download_arnold_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_download_arnold_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_download_arnold_html">Download Arnold</a></li><li class="node-tree-item" aria-expanded="false" data-id="toc_1" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold Setup</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_color_management_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_color_management_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_color_management_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_color_management_html">Color Management</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_render_settings_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_render_settings_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_render_settings_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_render_settings_html">Render Settings</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_diagnostics_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_diagnostics_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_diagnostics_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_diagnostics_html">Diagnostics</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_output_aovs_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_output_aovs_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_output_aovs_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_output_aovs_html">Output and AOVs</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shapes_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shapes_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_shapes_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shapes_html">Shapes</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_lights_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_lights_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_lights_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_lights_html">Lights</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_cameras_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_cameras_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_cameras_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_cameras_html">Cameras</a></li><li class="node-tree-item" aria-expanded="true" data-id="arnold_user_guide_ac_shading_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_shading_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_html">Shading</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" data-id="arnold_user_guide_ac_shading_ac_aov_shaders_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_shading_ac_aov_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_aov_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_aov_shaders_html">AOV Read and AOV Write Shaders</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_color_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_color_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_color_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_color_html">Color</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_shading_ac_shading_displacement_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_shading_ac_shading_displacement_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_shading_displacement_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_shading_displacement_html">Displacement</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_math_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_math_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_math_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_math_shaders_html">Math Shaders</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_matrix_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_matrix_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_matrix_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_matrix_shaders_html">Matrix Shaders</a></li><li class="node-tree-item" aria-expanded="true" data-id="arnold_user_guide_ac_shading_ac_surface_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_surface_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_surface_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_surface_shaders_html">Surface</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" data-id="arnold_core_ac_ambient_occlusion_html" role="treeitem"><a href="?guid=arnold_core_ac_ambient_occlusion_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_ambient_occlusion_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_ambient_occlusion_html">Ambient Occlusion</a></li><li class="node-tree-item" data-id="arnold_core_ac_car_paint_html" role="treeitem"><a href="?guid=arnold_core_ac_car_paint_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_car_paint_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_car_paint_html">Car Paint</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_surface_curvature_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_surface_curvature_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_surface_curvature_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_surface_curvature_html">Curvature</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_surface_flat_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_surface_flat_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_surface_flat_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_surface_flat_html">Flat</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_lambert_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_lambert_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_lambert_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_lambert_html">Lambert</a></li><li class="node-tree-item" data-id="arnold_core_ac_layer_shader_html" role="treeitem"><a href="?guid=arnold_core_ac_layer_shader_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_layer_shader_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_layer_shader_html">Layer Shader</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_matte_shader_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_matte_shader_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_matte_shader_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_matte_shader_html">Matte Shader</a></li><li class="node-tree-item" data-id="arnold_core_ac_mix_shader_html" role="treeitem"><a href="?guid=arnold_core_ac_mix_shader_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_mix_shader_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_mix_shader_html">Mix Shader</a></li><li class="node-tree-item" data-id="arnold_core_ac_surface_shaders_ac_motion_vector_html" role="treeitem"><a href="?guid=arnold_core_ac_surface_shaders_ac_motion_vector_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_surface_shaders_ac_motion_vector_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_surface_shaders_ac_motion_vector_html">Motion Vector</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_surface_shaders_ac_open_pbr_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_open_pbr_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_open_pbr_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_open_pbr_html">OpenPBR</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_ray_switch_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_ray_switch_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_ray_switch_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_ray_switch_html">Ray Switch</a></li><li class="node-tree-item" data-id="arnold_core_ac_shadow_matte_html" role="treeitem"><a href="?guid=arnold_core_ac_shadow_matte_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_shadow_matte_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_shadow_matte_html">Shadow Matte</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_core_ac_standard_hair_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_core_ac_standard_hair_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_standard_hair_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_standard_hair_html">Standard Hair</a></li><li class="node-tree-item" aria-expanded="true" data-id="arnold_user_guide_ac_surface_shaders_ac_standard_surface_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_standard_surface_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_standard_surface_html.html" data-type="guid" href="index.html">Standard Surface</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_base_html" role="treeitem" aria-selected="true"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_base_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_base_html.html" data-type="guid" href="base.html">Base</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_specular_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_specular_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_specular_html.html" data-type="guid" href="specular.html">Specular</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_standard_surface_ac_transmission_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_standard_surface_ac_transmission_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_transmission_html.html" data-type="guid" href="transmission.html">Transmission</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_subsurface_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_subsurface_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_subsurface_html.html" data-type="guid" href="subsurface.html">Subsurface</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_coat_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_coat_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_coat_html.html" data-type="guid" href="coat.html">Coat</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_sheen_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_sheen_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_sheen_html.html" data-type="guid" href="sheen.html">Sheen</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_emission_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_emission_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_emission_html.html" data-type="guid" href="emission.html">Emission</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_thinfilm_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_thinfilm_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_thinfilm_html.html" data-type="guid" href="thinfilm.html">Thin Film</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_geometry_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_geometry_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_geometry_html.html" data-type="guid" href="geometry.html">Geometry</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_matte_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_matte_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_matte_html.html" data-type="guid" href="matte.html">Matte</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_aovs_id_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_aovs_id_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_aovs_id_html.html" data-type="guid" href="aovs_id.html">AOVs (ID)</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_standard_advanced_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_advanced_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_advanced_html.html" data-type="guid" href="advanced.html">Advanced</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_standard_surface_ac_bump_normal_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_standard_surface_ac_bump_normal_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_bump_normal_html.html" data-type="guid" href="bump_normal.html">Bump and Normal Mapping</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_tutorials_ac_specular_brdf_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_tutorials_ac_specular_brdf_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_tutorials_ac_specular_brdf_html.html" data-type="guid" href="specular_brdf.html">Specular BRDF (Bidirectional Reflectance Distribution Function)</a></li></ul></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_surface_thinfilm_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_surface_thinfilm_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_surface_thinfilm_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_surface_thinfilm_html">Thin Film Shader</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_surface_shaders_ac_toon_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_toon_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_toon_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_toon_html">Toon</a></li><li class="node-tree-item" data-id="arnold_core_ac_two_sided_html" role="treeitem"><a href="?guid=arnold_core_ac_two_sided_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_core_ac_two_sided_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_core_ac_two_sided_html">Two Sided</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_volume_float_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_volume_float_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_volume_float_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_volume_float_html">Volume Sample Float</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_volume_rgb_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_volume_rgb_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_volume_rgb_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_volume_rgb_html">Volume Sample RGB</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_surface_shaders_ac_surface_wireframe_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_surface_shaders_ac_surface_wireframe_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_surface_wireframe_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_surface_shaders_ac_surface_wireframe_html">Wireframe</a></li></ul></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_texture_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_texture_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_texture_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_texture_shaders_html">Texture Shaders</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_utility_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_utility_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_utility_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_utility_shaders_html">Utility Shaders node</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_volume_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_volume_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_volume_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_volume_shaders_html">Volume Shaders node</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_shading_ac_osl_shaders_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_shading_ac_osl_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_osl_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_osl_shaders_html">OSL Shaders</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_userdata_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_userdata_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_userdata_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_userdata_shaders_html">User Data shaders</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_shading_ac_cryptomatte_shader_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_shading_ac_cryptomatte_shader_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_cryptomatte_shader_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_cryptomatte_shader_html">Cryptomatte Shader</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_conversion_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_conversion_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_conversion_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_conversion_shaders_html">Conversion Shaders</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_shading_ac_shading_conversions_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_shading_ac_shading_conversions_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_shading_conversions_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_shading_conversions_html">Shader Data Type Conversions</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_shading_ac_third_party_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_shading_ac_third_party_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_third_party_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_third_party_html">Third Party Plugins</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_shading_ac_legacy_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_shading_ac_legacy_shaders_html" data-url="/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_legacy_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_legacy_shaders_html">Legacy Shaders</a></li></ul></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_textures_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_textures_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_textures_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_textures_html">Textures</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_rendering_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_rendering_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_rendering_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_rendering_html">Rendering</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_operators_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_operators_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_operators_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_operators_html">Operators</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_post_processing_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_post_processing_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_post_processing_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_post_processing_html">Post Processing with Imagers</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_denoising_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_denoising_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_denoising_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_denoising_html">Denoising</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_scene_source_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_scene_source_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_scene_source_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_scene_source_html">Arnold Scene Source (ass)</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_intro_usd_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_intro_usd_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_intro_usd_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_intro_usd_html">Introduction to Arnold USD</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_user_guide_ac_faq_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="?guid=arnold_user_guide_ac_faq_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_faq_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_faq_html">FAQs</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_version_reference_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_version_reference_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_version_reference_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_version_reference_html">Arnold-Plugin Version Reference</a></li><li class="node-tree-item" data-id="arnold_user_guide_ac_third_party_html" role="treeitem"><a href="?guid=arnold_user_guide_ac_third_party_html" data-url="/cloudhelp/ENU/AR-Core/files/arnold_user_guide_ac_third_party_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_third_party_html">Third Party Plugins</a></li></ul></li><li class="node-tree-item" aria-expanded="false" data-id="AR-3DSMax_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold for 3DS Max</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Houdini_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold for Houdini</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Cinema4D_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold for Cinema 4D</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Katana_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold for Katana</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Maya_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold for Maya</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-DevGuide_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold Developer Guide</a></li></ul></div></div></div></div></div>
+<div class="ui-after-toc"></div>
+<div class="ui-back-to"></div>
+<div class="ui-before-content"></div>
+<div class="ui-content-wrap"><div data-athena-component="ContentLoader"><article itemscope="" itemtype="http://schema.org/TechArticle" class="wbh-caas-viewer" data-source="CloudHelp" data-id="arnold_user_guide_ac_standard_surface_ac_standard_base_html" data-publishdate=""><div class="caas"><div data-athena-component="Sharing"><div class="ui-widget-sharing ui-dropdown">
+<div class="ui-dropdown__trigger" tabindex="0" role="button" aria-haspopup="true">Share</div>
+<ul class="ui-dropdown__list" role="menu" hidden="hidden" aria-hidden="true" tabindex="-1">
+<li><a role="menuitem" href="mailto:?subject=Help%20%7C%20Base%20%7C%20Autodesk&amp;body=Help%20%7C%20Base%20%7C%20Autodesk%0D%0Ahttps%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html" title="Share this page via Email" data-type="email">Email</a></li>
+<li role="menuitem" tabindex="0" data-type="facebook" data-item-value="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html" title="Share this page on Facebook">Facebook</li>
+<li role="menuitem" tabindex="0" data-type="twitter" data-item-value="https://twitter.com/intent/tweet?source=webclient&amp;text=Help%20%7C%20Base%20%7C%20Autodesk&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html" title="Share this page on Twitter">Twitter</li>
+<li role="menuitem" tabindex="0" data-type="linkedin" data-item-value="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html&amp;source=help.autodesk.com" title="Share this page on LinkedIn">LinkedIn</li></ul></div></div><div class="caas_body">
+  <a name="top"></a>
+  
+  
+  
+
+  <div class="body_content" id="body-content">
+  
+
+
+
+
+
+<div class="head-block"><h1 itemprop="headline"> Base - Arnold User Guide</h1></div><p><a name="toc"></a></p>
+<!-- toc -->
+
+<ul>
+<li><a href="#weight" href="base.html">Weight</a></li>
+<li><a href="#surface-normal-direction" href="base.html">Surface Normal Direction</a></li>
+<li><a href="#color" href="base.html">Color</a></li>
+<li><a href="#diffuse-roughness" href="base.html">Diffuse Roughness</a></li>
+<li><a href="#metalness" href="base.html">Metalness</a></li>
+</ul>
+<!-- tocstop -->
+
+<h2 id="weight">Weight</h2><p>El peso de <strong translate="no" class="notranslate">Base Color</strong>.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/Base_Weight_0.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Weight-0o5-1.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Weight-1-2.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.5</td>
+<td>1 (default)</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="surface-normal-direction">Surface Normal Direction</h2><p>Al renderizar superficies difusas, es muy importante que las normales de la geometría apunten en la dirección correcta. En el ejemplo a continuación, puedes ver la diferencia entre normales que apuntan hacia adentro en la dirección incorrecta (lado izquierdo) frente a las que apuntan correctamente hacia afuera (lado derecho).</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/normals-reversed_maya.jpg" alt=""></td>
+<td><img src="images/normals-reversed-render.jpg" alt=""></td>
+</tr>
+<tr>
+<td>Las normales están invertidas en el lado izquierdo de la esfera</td>
+<td>El lado derecho de la esfera se renderiza correctamente</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="color">Color</h2><p><strong translate="no" class="notranslate">Base Color</strong> establece qué tan brillante es la superficie cuando se ilumina directamente con una fuente de luz blanca (intensidad al 100%). Define qué porcentaje de cada componente del espectro RGB no se absorbe cuando la luz se dispersa bajo la superficie. El metal normalmente tiene un color base negro o muy oscuro; sin embargo, el metal oxidado necesita algo de color base. Normalmente se requiere un mapa de <strong translate="no" class="notranslate">Base Color</strong>.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-Base-Color-R-3.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Color-G-4.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Color-B-5.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>rojo</td>
+<td>verde</td>
+<td>azul</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+
+
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-blocks-rough-6.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-oak-floor-7.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-sculpted-floor-board-8.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-mybricks-9.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-wood-frame-10.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-bamboo-11.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-cratered-rock-12.jpg" alt=""></td>
+</tr>
+</tbody></table></div>
+<p><sub><strong translate="no" class="notranslate">Textura de archivo diffuse -&gt; base color</strong></sub></p>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="diffuse-roughness">Diffuse Roughness</h2><p>El componente base sigue un modelo de reflexión de Oren-Nayar con rugosidad superficial. Un valor de 0.0 es comparable a una reflexión de Lambert. Valores más altos darán como resultado un aspecto de superficie más rugoso, más adecuado para materiales como hormigón, yeso o arena.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-Base-Roughness-0-13.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Roughness-0o5-14.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Roughness-1-15.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>0 (default)</td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="metalness">Metalness</h2><p>Con <strong translate="no" class="notranslate">Metalness</strong> en 1.0, la superficie se comporta como un metal, utilizando reflexión totalmente especular y fresnel complejo.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-Metalness-0-16.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Metalness-0o5-17.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Metalness-1-18.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>0 (default)</td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p>Para un reflejo perfectamente nítido y parecido a un espejo, aumenta <strong translate="no" class="notranslate">Metalness</strong> a 1, y reduce <strong translate="no" class="notranslate">Specular Roughness</strong> a 0. <strong translate="no" class="notranslate">Base Weight</strong> también debe establecerse en 1.</p>
+<p>Cuando <strong translate="no" class="notranslate">Metalness</strong> está habilitado, <strong translate="no" class="notranslate">Specular Weight</strong> y <strong translate="no" class="notranslate">Specular Color</strong> solo controlan el tinte del borde, mientras que <strong translate="no" class="notranslate">Base</strong> aún se ve afectado por la rugosidad.</p>
+<p>La apariencia del metal se controla mediante los parámetros <strong translate="no" class="notranslate">Base Color</strong> (frente) y <strong translate="no" class="notranslate">Specular Color</strong> (tinte de borde). Estos se traducen automáticamente a valores físicos η y κ, para lograr el mismo aspecto pero con colores fácilmente ajustables y texturizables. A continuación se pueden encontrar algunos ejemplos de valores del mundo real para metales.</p>
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate">Base Color</th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate">Specular Color</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aluminium (Al)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-5-55-19.png" alt=""></td>
+<td>0.912 0.914 0.920</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-8-53-20.png" alt=""></td>
+<td>0.970 0.979 0.988</td>
+</tr>
+<tr>
+<td>Copper (Cu)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-8-18-21.png" alt=""></td>
+<td>0.926 0.721 0.504</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-8-37-22.png" alt=""></td>
+<td>0.996 0.957 0.823</td>
+</tr>
+<tr>
+<td>Gold (Au)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-11-14-23.png" alt=""></td>
+<td>0.944 0.776 0.373</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-11-33-24.png" alt=""></td>
+<td>0.998 0.981 0.751</td>
+</tr>
+<tr>
+<td>Iron (Fe)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-11-59-25.png" alt=""></td>
+<td>0.531 0.512 0.496</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-12-21-26.png" alt=""></td>
+<td>0.571 0.540 0.586</td>
+</tr>
+<tr>
+<td>Lead (Pb)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-12-50-27.png" alt=""></td>
+<td>0.632 0.626 0.641</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-13-10-28.png" alt=""></td>
+<td>0.803 0.808 0.862</td>
+</tr>
+<tr>
+<td>Mercury (Hg)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-13-37-29.png" alt=""></td>
+<td>0.781 0.779 0.779</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-13-59-30.png" alt=""></td>
+<td>0.879 0.910 0.941</td>
+</tr>
+<tr>
+<td>Nickel (Ni)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-14-26-31.png" alt=""></td>
+<td>0.649 0.610 0.541</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-14-46-32.png" alt=""></td>
+<td>0.797 0.801 0.789</td>
+</tr>
+<tr>
+<td>Platinum (Pt)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-16-9-33.png" alt=""></td>
+<td>0.679 0.642 0.588</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-15-52-34.png" alt=""></td>
+<td>0.785 0.789 0.784</td>
+</tr>
+<tr>
+<td>Silver (Ag)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-16-34-35.png" alt=""></td>
+<td>0.962 0.949 0.922</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-16-50-36.png" alt=""></td>
+<td>0.999 0.998 0.998</td>
+</tr>
+</tbody></table></div>
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-aluminium1-37.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Copper1-38.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-gold1-39.jpeg" alt=""></td>
+</tr>
+<tr>
+<td><sub><strong translate="no" class="notranslate">Aluminium</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Copper</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Gold</strong></sub></td>
+</tr>
+<tr>
+<td><img src="images/ac-standard-base-iron1-40.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-lead1-41.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-mercury2-42.jpeg" alt=""></td>
+</tr>
+<tr>
+<td><sub><strong translate="no" class="notranslate">Iron</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Lead</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Mercury</strong></sub></td>
+</tr>
+<tr>
+<td><img src="images/ac-standard-base-nickel1-43.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-platinum-44.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-silver2-45.jpeg" alt=""></td>
+</tr>
+<tr>
+<td><sub><strong translate="no" class="notranslate">Nickel</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Platinum</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Silver</strong></sub></td>
+</tr>
+</tbody></table></div>
+<p>Los valores de <strong translate="no" class="notranslate">Metalness</strong> entre 0.0 y 1.0 pueden usarse para texturizar superficies como hierro oxidado, donde diferentes áreas de la superficie pueden tener un metal limpio más reflectante y un óxido más difuso. Se pueden conectar mapas de metalness PBR de aplicaciones como Substance Painter a este parámetro.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-metalness-texture-shaderball-46.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-metalness-1-47.jpg" alt=""></td>
+</tr>
+</tbody></table></div>
+<p><sub><strong translate="no" class="notranslate">Textura de hierro oxidado -&gt; metalness</strong></sub></p>
+
+</div>
+
+
+
+
+
+
+
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-greasy-worn-metal-48.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-worn-painted-cement-49.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-copper-rock-50.jpg" alt=""></td>
+</tr>
+<tr>
+<td>Metal desgastado grasiento</td>
+<td>Cemento pintado desgastado</td>
+<td>Roca infundida con cobre</td>
+</tr>
+</tbody></table></div>
+<p><sub><strong translate="no" class="notranslate">Shaders usando texturas de metalness</strong></sub></p>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+
+  <div class="related-links">
+  
+    <div class="familylinks">
+      <div class="parentLink">
+        <strong translate="no" class="notranslate">Parent page:</strong> <a class="link" href="?guid=arnold_user_guide_ac_surface_shaders_ac_standard_surface_html" data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_standard_surface_html.html" href="index.html">Standard Surface</a>
+      </div>
+  
+    </div>
+  
+    </div></div>
+
+    
+
+</div></div></article><div class="was-this-helpful"><div class="was-this-helpful__container" lang="en"><h3 class="was-this-helpful__title" id="title-wtih-1234abc0af0d490ab4e4b745f778cec9">Was this information helpful?</h3><ul role="radiogroup" aria-labelledby="title-wtih-1234abc0af0d490ab4e4b745f778cec9" class="was-this-helpful__actions"><li role="presentation"><input type="radio" name="wtih-choice" value="true" id="radio-wtih-1234abc0af0d490ab4e4b745f778cec9-yes"><label class="was-this-helpful__button" for="radio-wtih-1234abc0af0d490ab4e4b745f778cec9-yes" tabindex="0">Yes</label></li><li role="presentation"><input type="radio" name="wtih-choice" value="false" id="radio-wtih-1234abc0af0d490ab4e4b745f778cec9-no"><label class="was-this-helpful__button" for="radio-wtih-1234abc0af0d490ab4e4b745f778cec9-no" tabindex="0">No</label></li></ul><div class="was-this-helpful__status" aria-hidden="true"></div><form class="was-this-helpful__feedback" aria-hidden="true"></form></div></div></div></div></div></div></div></section><div id="ui-footer-area"><div data-athena-component="Footer"><footer id="athena-footer" role="contentinfo">
+<div class="akn-logo"><a class="cc-logo" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener" role="presentation" title="Creative Commons License"></a>
+<p>Except where otherwise noted, this work is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank">Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License</a>. Please see the <a href="https://autodesk.com/creativecommons" target="_blank">Autodesk Creative Commons FAQ</a> for more information.</p><nav><ul><li><a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement" target="_blank">Privacy Statement</a></li><li><a href="https://www.autodesk.com/company/legal-notices-trademarks" target="_blank">Legal Notices &amp; Trademarks</a></li><li><a href="https://www.autodesk.com/company/license-compliance/report-noncompliance" target="_blank">Report Noncompliance</a></li><li><span class="copyright-notice">© 2025 Autodesk Inc. All rights reserved</span></li></ul></nav></div></footer></div></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

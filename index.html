@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standard Surface | Arnold Standard Surface</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Google Translate Script -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'es',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar Toggle for Mobile -->
+    <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Navigation">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <nav class="sidebar">
+      <h2>Standard Surface</h2>
+      <ul>
+        <li><a href="index.html" class="active">Standard Surface</a></li>
+        <li><a href="base.html">Base</a></li>
+        <li><a href="specular.html">Specular</a></li>
+        <li><a href="transmission.html">Transmission</a></li>
+        <li><a href="subsurface.html">Subsurface</a></li>
+        <li><a href="coat.html">Coat</a></li>
+        <li><a href="sheen.html">Sheen</a></li>
+        <li><a href="emission.html">Emission</a></li>
+        <li><a href="thinfilm.html">Thin Film</a></li>
+        <li><a href="geometry.html">Geometry</a></li>
+        <li><a href="matte.html">Matte</a></li>
+        <li><a href="aovs_id.html">AOVs (ID)</a></li>
+        <li><a href="advanced.html">Advanced</a></li>
+        <li><a href="bump_normal.html">Bump and Normal Mapping</a></li>
+        <li><a href="specular_brdf.html">Specular BRDF</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-wrapper">
+        <div id="ui-header-area">
+          <div data-athena-component="Header">
+            <header role="banner">
+              <div id="ui-header">
+                <div class="ui-product-title"><a rel="home" href="."><img src="images/product-title.png" alt=""></a>
+                </div>
+              </div>
+            </header>
+          </div>
+        </div>
+        <section id="ui-main-area" class="browser">
+          <div id="ui-content-area" role="main" class="">
+            <div data-athena-component="ContentPane">
+              <div class="ui-content-panel" role="tabpanel" aria-hidden="false" tabindex="-1">
+                <div class="ui-after-toc"></div>
+                <div class="ui-back-to"></div>
+                <div class="ui-before-content"></div>
+                <div class="ui-content-wrap">
+                  <div data-athena-component="ContentLoader">
+                    <article itemscope="" itemtype="http://schema.org/TechArticle" class="wbh-caas-viewer"
+                      data-source="CloudHelp" data-id="arnold_user_guide_ac_surface_shaders_ac_standard_surface_html"
+                      data-publishdate="">
+                      <div class="caas">
+                        <div data-athena-component="Sharing">
+                          <div class="ui-widget-sharing ui-dropdown">
+                            <ul class="ui-dropdown__list" role="menu" hidden="hidden" aria-hidden="true" tabindex="-1">
+                              <li><a role="menuitem"
+                                  href="mailto:?subject=Help%20%7C%20Standard%20Surface%20%7C%20Autodesk&amp;body=Help%20%7C%20Standard%20Surface%20%7C%20Autodesk%0D%0Ahttps%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_surface_shaders_ac_standard_surface_html"
+                                  title="Share this page via Email" data-type="email">Email</a></li>
+                              <li role="menuitem" tabindex="0" data-type="facebook"
+                                data-item-value="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_surface_shaders_ac_standard_surface_html"
+                                title="Share this page on Facebook">Facebook</li>
+                              <li role="menuitem" tabindex="0" data-type="twitter"
+                                data-item-value="https://twitter.com/intent/tweet?source=webclient&amp;text=Help%20%7C%20Standard%20Surface%20%7C%20Autodesk&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_surface_shaders_ac_standard_surface_html"
+                                title="Share this page on Twitter">Twitter</li>
+                              <li role="menuitem" tabindex="0" data-type="linkedin"
+                                data-item-value="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_surface_shaders_ac_standard_surface_html&amp;source=help.autodesk.com"
+                                title="Share this page on LinkedIn">LinkedIn</li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="caas_body">
+                          <a name="top"></a>
+
+
+
+
+                          <div class="body_content" id="body-content">
+
+
+
+
+
+                            <div class="head-block">
+                              <h1 itemprop="headline"> Standard Surface - Arnold User Guide</h1>
+                            </div>
+                            <p><img src="images/core_standard_surface_materials.png" alt=""></p>
+                            <p>El shader <strong translate="no" class="notranslate">Standard Surface</strong> es un
+                              shader basado en la física capaz de producir muchos tipos de materiales. Incluye una capa
+                              difusa, una capa especular con Fresnel complejo para metales, transmisión especular para
+                              vidrio, dispersión subsuperficial para piel, dispersión fina para agua y hielo, una capa
+                              especular secundaria (coat) y emisión de luz.</p>
+                            <p>Este shader modela un material que consta de diez componentes que se superponen y mezclan
+                              jerárquicamente, como se ilustra en el diagrama a continuación. Las propiedades de los
+                              componentes individuales pueden variar en la superficie.</p>
+                            <p><img src="images/image2019-12-19-14_8_56.png" alt=""></p>
+                            <p><sub><strong translate="no" class="notranslate">Ilustración esquemática del modelo de
+                                  material idealizado que emula Standard Surface. El apilamiento horizontal de
+                                  componentes representa una mezcla estadística, y el apilamiento vertical representa la
+                                  estratificación en capas. Los componentes marcados con un asterisco son
+                                  opcionales.</strong></sub></p>
+                            <p><a name="toc"></a></p>
+                            <!-- toc -->
+
+                            <ul>
+                              <li><a href="#material-types" href="index.html">Material Types</a></li>
+                              <li><a href="#energy-conservation" href="index.html">Energy Conservation</a></li>
+                              <li><a href="#surface-normal-direction" href="index.html">Surface Normal Direction</a>
+                              </li>
+                            </ul>
+                            <!-- tocstop -->
+
+                            <h2 id="material-types">Material Types</h2>
+                            <p>Por defecto, los parámetros son adecuados para materiales como plástico, madera o piedra.
+                              Al establecer algunos parámetros clave en 1, se pueden crear rápidamente diferentes tipos
+                              de materiales:</p>
+                            <ul>
+                              <li><strong translate="no" class="notranslate">Metalness</strong>: oro, plata, hierro,
+                                pintura de auto.</li>
+                              <li><strong translate="no" class="notranslate">Transmission</strong>: vidrio, agua, miel,
+                                burbuja de jabón.</li>
+                              <li><strong translate="no" class="notranslate">Subsurface</strong>: piel, mármol, cera,
+                                papel, hojas.</li>
+                              <li><strong translate="no" class="notranslate">Thin Walled</strong>: papel, hojas, burbuja
+                                de jabón.</li>
+                            </ul>
+                            <p>Se pueden usar valores de parámetros entre 0 y 1 para crear materiales más complejos que
+                              sean una mezcla de los tipos de materiales básicos.</p>
+                            <p><img src="images/standard_surface_material_presets.jpg" alt=""></p>
+                            <p><sub><strong translate="no" class="notranslate">Ejemplos de preajustes de material de
+                                  Standard Surface que se encuentran en Arnold</strong></sub></p>
+                            <p><a href="#top" href="index.html">Back to top</a></p>
+                            <h2 id="energy-conservation">Energy Conservation</h2>
+                            <p><strong translate="no" class="notranslate">Standard Surface</strong> conserva la energía
+                              por defecto. Todas sus capas están equilibradas de modo que la cantidad de luz que sale de
+                              la superficie no excede la cantidad de luz entrante. Por ejemplo, a medida que una
+                              superficie se hace más metálica y se incrementa la contribución de la capa especular, la
+                              contribución de la capa difusa se reduce en consecuencia para asegurar la conservación de
+                              la energía.</p>
+                            <p><img src="images/image2017-1-16-10_42_31.png" alt=""></p>
+                            <p><sub><strong translate="no" class="notranslate">Difuso y rugoso (izquierda) a especular
+                                  metálico (derecha).</strong></sub></p>
+
+                            <div class="callout callout-note">
+                              <div class="callout-title"><i class="callout-icon fa fa-pencil"
+                                  aria-hidden="true"></i>Note:</div>
+                              <div class="callout-body">
+
+                                <p> Cuando se usan pesos de capa o colores con valores mayores que 1, se rompe la
+                                  conservación de energía. Se desaconseja crear tales materiales, ya que no se
+                                  comportarán de manera predecible bajo diferente iluminación y pueden conducir a un
+                                  aumento del ruido y a un rendimiento de renderizado deficiente.</p>
+
+                              </div>
+                            </div>
+
+                            <p><a href="#top" href="index.html">Back to top</a></p>
+                            <h2 id="surface-normal-direction">Surface Normal Direction</h2>
+                            <p>Al renderizar superficies difusas, es muy importante que las normales de la geometría
+                              apunten en la dirección correcta. En el ejemplo a continuación, puedes ver la diferencia
+                              entre las normales que apuntan hacia adentro en la dirección incorrecta (lado izquierdo)
+                              frente a las que apuntan correctamente hacia afuera (lado derecho).</p>
+
+                            <div class="gallery center">
+
+
+
+                              <div class="ui-table-wrap">
+                                <table>
+                                  <thead translate="no" class="notranslate">
+                                    <tr>
+                                      <th translate="no" class="notranslate"></th>
+                                      <th translate="no" class="notranslate"></th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td><img src="images/normals-reversed_maya.jpg" alt=""></td>
+                                      <td><img src="images/normals-reversed-render.jpg" alt=""></td>
+                                    </tr>
+                                    <tr>
+                                      <td>Las normales están invertidas en el lado izquierdo de la esfera</td>
+                                      <td>El lado derecho de la esfera se renderiza correctamente</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+
+                            </div>
+
+
+
+                            <p><a href="#top" href="index.html">Back to top</a></p>
+
+                            <div class="related-links">
+                              <div class="relinfo relchildren">
+                                <strong translate="no" class="notranslate">Pages in this section</strong>
+                                <ul class="ullinks">
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_base_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_base_html.html"
+                                      href="base.html">Base</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_specular_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_specular_html.html"
+                                      href="specular.html">Specular</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_transmission_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_transmission_html.html"
+                                      href="transmission.html">Transmission</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_subsurface_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_subsurface_html.html"
+                                      href="subsurface.html">Subsurface</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_coat_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_coat_html.html"
+                                      href="coat.html">Coat</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_sheen_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_sheen_html.html"
+                                      href="sheen.html">Sheen</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_emission_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_emission_html.html"
+                                      href="emission.html">Emission</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_thinfilm_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_thinfilm_html.html"
+                                      href="thinfilm.html">Thin Film</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_geometry_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_geometry_html.html"
+                                      href="geometry.html">Geometry</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_matte_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_matte_html.html"
+                                      href="matte.html">Matte</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_aovs_id_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_aovs_id_html.html"
+                                      href="aovs_id.html">AOVs (ID)</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_standard_advanced_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_standard_advanced_html.html"
+                                      href="advanced.html">Advanced</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_standard_surface_ac_bump_normal_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_bump_normal_html.html"
+                                      href="bump_normal.html">Bump and Normal Mapping</a>
+                                  </li>
+                                  <li class="link ulchildlink"><a
+                                      href="?guid=arnold_user_guide_ac_tutorials_ac_specular_brdf_html"
+                                      data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_tutorials_ac_specular_brdf_html.html"
+                                      href="specular_brdf.html">Specular BRDF (Bidirectional Reflectance Distribution
+                                      Function)</a>
+                                  </li>
+                                </ul>
+                              </div>
+
+                              <div class="familylinks">
+                                <div class="parentLink">
+                                  <strong translate="no" class="notranslate">Parent page:</strong> <a class="link"
+                                    href="?guid=arnold_user_guide_ac_shading_ac_surface_shaders_html"
+                                    data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_surface_shaders_html.html"
+                                    href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_shading_ac_surface_shaders_html">Surface</a>
+                                </div>
+
+                              </div>
+
+                            </div>
+                          </div>
+
+
+
+                          <noscript><img
+                              src="https://help.autodesk.com/akam/13/pixel_37d8ec7d?a=dD00MTMwNTkyN2UxZGY0Zjc4NjcwM2Q3MDQxNWIyNDRjZWJjZjAzZTQ4JmpzPW9mZg=="
+                              style="visibility: hidden; position: absolute; left: -999px; top: -999px;"></noscript>
+                        </div>
+                      </div>
+                    </article>
+                    <div class="was-this-helpful">
+                      <div class="was-this-helpful__container" lang="en">
+                        <h3 class="was-this-helpful__title" id="title-wtih-819cf13c6a0a4dd682374b8e68ee4942">Was this
+                          information helpful?</h3>
+                        <ul role="radiogroup" aria-labelledby="title-wtih-819cf13c6a0a4dd682374b8e68ee4942"
+                          class="was-this-helpful__actions">
+                          <li role="presentation"><input type="radio" name="wtih-choice" value="true"
+                              id="radio-wtih-819cf13c6a0a4dd682374b8e68ee4942-yes"><label
+                              class="was-this-helpful__button" for="radio-wtih-819cf13c6a0a4dd682374b8e68ee4942-yes"
+                              tabindex="0">Yes</label></li>
+                          <li role="presentation"><input type="radio" name="wtih-choice" value="false"
+                              id="radio-wtih-819cf13c6a0a4dd682374b8e68ee4942-no"><label
+                              class="was-this-helpful__button" for="radio-wtih-819cf13c6a0a4dd682374b8e68ee4942-no"
+                              tabindex="0">No</label></li>
+                        </ul>
+                        <div class="was-this-helpful__status" aria-hidden="true"></div>
+                        <form class="was-this-helpful__feedback" aria-hidden="true"></form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div id="ui-footer-area">
+          <div data-athena-component="Footer">
+            <footer id="athena-footer" role="contentinfo">
+              <div class="akn-logo"><a class="cc-logo" href="https://creativecommons.org/licenses/by-nc-sa/3.0/"
+                  target="_blank" rel="noopener" role="presentation" title="Creative Commons License"></a>
+                <p>Except where otherwise noted, this work is licensed under a <a
+                    href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank">Creative Commons
+                    Attribution-NonCommercial-ShareAlike 3.0 Unported License</a>. Please see the <a
+                    href="https://autodesk.com/creativecommons" target="_blank">Autodesk Creative Commons FAQ</a> for
+                  more information.</p>
+                <nav>
+                  <ul>
+                    <li><a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement"
+                        target="_blank">Privacy Statement</a></li>
+                    <li><a href="https://www.autodesk.com/company/legal-notices-trademarks" target="_blank">Legal
+                        Notices &amp; Trademarks</a></li>
+                    <li><a href="https://www.autodesk.com/company/license-compliance/report-noncompliance"
+                        target="_blank">Report Noncompliance</a></li>
+                    <li><span class="copyright-notice">© 2025 Autodesk Inc. All rights reserved</span></li>
+                  </ul>
+                </nav>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
