@@ -72,13 +72,14 @@ body::before {
 
 .sidebar a {
     display: block;
-    padding: 0.75rem 1rem;
+    padding: 0.6rem 1rem;
     color: var(--text-muted);
     text-decoration: none;
     border-radius: 8px;
     transition: all 0.2s ease;
     font-weight: 500;
     margin-bottom: 0.25rem;
+    font-size: 0.95rem;
 }
 
 .sidebar a:hover {
@@ -91,6 +92,56 @@ body::before {
     background: rgba(56, 189, 248, 0.1);
     color: var(--accent);
     border-left: 3px solid var(--accent);
+}
+
+/* Accordion Submenu Styles */
+.sidebar .nav-menu {
+    margin-top: 1rem;
+}
+
+.sidebar .submenu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-main);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.sidebar .submenu-header::after {
+    content: '▼';
+    font-size: 0.65rem;
+    transition: transform 0.2s ease;
+    color: var(--text-muted);
+}
+
+.sidebar .nav-item.open > .submenu-header::after {
+    transform: rotate(-180deg);
+    color: var(--accent);
+}
+
+.sidebar .submenu {
+    display: none;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--border);
+    margin-left: 0.75rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar .nav-item.open > .submenu {
+    display: block;
+}
+
+/* Nested submenus secondary headers */
+.sidebar .sub-header {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--text-muted);
 }
 
 /* Main Content Styling */

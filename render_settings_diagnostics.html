@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostics | Arnold Render Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'es',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Toggle for Mobile -->
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        
+        <div id="google_translate_element" style="display:none;"></div>
+        
+        
+    <nav class="sidebar">
+      <h2>Arnold Docs</h2>
+      <ul class="nav-menu">
+        <li class="nav-item has-submenu ">
+          <a href="#" class="submenu-header">Standard Surface</a>
+          <ul class="submenu">
+            <li><a href="index.html" >Standard Surface</a></li>
+            <li><a href="base.html" >Base</a></li>
+            <li><a href="specular.html" >Specular</a></li>
+            <li><a href="transmission.html" >Transmission</a></li>
+            <li><a href="subsurface.html" >Subsurface</a></li>
+            <li><a href="coat.html" >Coat</a></li>
+            <li><a href="sheen.html" >Sheen</a></li>
+            <li><a href="emission.html" >Emission</a></li>
+            <li><a href="thinfilm.html" >Thin Film</a></li>
+            <li><a href="geometry.html" >Geometry</a></li>
+            <li><a href="matte.html" >Matte</a></li>
+            <li><a href="aovs_id.html" >AOVs (ID)</a></li>
+            <li><a href="advanced.html" >Advanced</a></li>
+            <li><a href="bump_normal.html" >Bump and Normal Mapping</a></li>
+            <li><a href="specular_brdf.html" >Specular BRDF</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-submenu open">
+          <a href="#" class="submenu-header">Arnold Render Settings</a>
+          <ul class="submenu">
+            <li><a href="render_settings.html" >Arnold Render Settings</a></li>
+            <li><a href="render_settings_common.html" >Common (Output)</a></li>
+            
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">Arnold Renderer</a>
+              <ul class="submenu">
+                <li><a href="render_settings_arnold.html" >Arnold Renderer</a></li>
+                <li><a href="arnold_sampling.html" >Sampling</a></li>
+                <li><a href="arnold_sample_filtering.html" >Sample Filtering</a></li>
+                <li><a href="arnold_advanced.html" >Advanced</a></li>
+                <li><a href="arnold_ray_depth.html" >Ray Depth</a></li>
+                <li><a href="arnold_environment.html" >Environment</a></li>
+                <li><a href="arnold_motion_blur.html" >Motion Blur</a></li>
+                <li><a href="arnold_lights.html" >Lights</a></li>
+                <li><a href="arnold_textures.html" >Textures</a></li>
+                <li><a href="arnold_subdivision.html" >Subdivision</a></li>
+                <li><a href="arnold_imagers.html" >Imagers</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">System</a>
+              <ul class="submenu">
+                <li><a href="render_settings_system.html" >System</a></li>
+                <li><a href="system_device_selection.html" >Device Selection</a></li>
+                <li><a href="system_render_settings.html" >Render Settings</a></li>
+                <li><a href="system_maya_integration.html" >Maya Integration</a></li>
+                <li><a href="system_search_path.html" >Search Path</a></li>
+                <li><a href="system_licensing.html" >Licensing</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">AOVs</a>
+              <ul class="submenu">
+                <li><a href="render_settings_aovs.html" >AOVs</a></li>
+                <li><a href="aovs_attribute_editor.html" >The Attribute Editor</a></li>
+                <li><a href="aovs_cryptomatte.html" >Cryptomatte</a></li>
+              </ul>
+            </li>
+
+            <li><a href="render_settings_diagnostics.html" class="active">Diagnostics</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+        
+        <main class="content">
+            <div class="content-wrapper">
+                <div id="ui-header-area"><div data-athena-component="Header"><header role="banner">
+<ul id="ui-user-area">
+<li class="ui-nav-home"><a rel="home" href="."><span class="button-text">Inicio de ayuda</span></a></li><li class="ui-nav-identity"><div data-athena-component="Auth"><button type="button" class="ui-identity-sign-in">Iniciar sesión</button></div></li><li class="ui-nav-language"><div data-athena-component="LanguageSelector"><div class="ui-dropdown" data-value="ENU">
+<div class="ui-dropdown__trigger" role="button" aria-haspopup="true" aria-expanded="false" tabindex="0"><span>Inglés (EE.UU.)</span></div>
+<ol role="listbox" class="ui-dropdown__list" hidden="" aria-hidden="true" tabindex="-1"><li data-index="0" role="option" data-item-value="ENU" tabindex="0" aria-selected="true">Inglés (EE.UU.)</li><li data-index="1" role="option" data-item-value="CHS" tabindex="0">简体中文</li><li data-index="2" role="option" data-item-value="JPN" tabindex="0">日本語</li></ol></div></div></li></ul>
+<div id="ui-header">
+<div class="ui-product-title"><a rel="home" href="."><img src="images/product-title.png" alt=""></a></div></div>
+<div id="ui-search-field"><div data-athena-component="SearchField"><form class="ui-search-field ui-dropdown" method="GET" action="." role="search">
+<input type="text" name="query" aria-label="Search" placeholder="Enter a keyword" class="ui-dropdown__trigger" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" spellcheck="true">
+<button aria-label="Submit" type="submit" tabindex="-1"></button>
+<button aria-label="Clear" type="reset" tabindex="-1"></button><div class="ui-dropdown__list" role="listbox" hidden="" aria-hidden="true"><ol tabindex="-1"></ol></div></form></div></div></header></div></div><section id="ui-main-area" class="browser">
+<div id="ui-content-area" role="main" class=""><div data-athena-component="ContentPane"><div class="ui-content-panel" role="tabpanel" aria-hidden="false" tabindex="-1">
+<div class="toc ui-sidebar"><div data-athena-component="TableOfContents" class="sidebar-panel-container"><div class="ui-contents-panel ui-tab-panel"><button class="ui-sidebar-toggle ui-smallscreen" aria-label="Toggle sidebar" tabindex="-1"></button>
+<div class="node-tree-overflow" tabindex="-1">
+<div class="node-tree-container" role="navigation"><ul class="node-tree" role="tree" tabindex="-1"><li class="node-tree-item" aria-expanded="false" data-id="AR-Core_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Guía del usuario de Arnold</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-3DSMax_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnoldo para 3DS Max</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Houdini_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnoldo para Houdini</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Cinema4D_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold para Cine 4D</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Katana_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold para Katana</a></li><li class="node-tree-item" aria-expanded="true" data-id="AR-Maya_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnoldo para Maya</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" aria-expanded="true" data-id="arnold_for_maya_am_Arnold_for_Maya_User_Guide_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Arnold_for_Maya_User_Guide_html" data-url="/cloudhelp/ENU/AR-Maya/files/arnold_for_maya_am_Arnold_for_Maya_User_Guide_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Arnold_for_Maya_User_Guide_html">Guía del usuario de Arnold para Maya</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_release_notes_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_release_notes_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_release_notes_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_release_notes_html">Notas de la versión</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_getting_started_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_getting_started_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_getting_started_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_getting_started_html">Empezando</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_tutorials_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_tutorials_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_tutorials_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_tutorials_html">Tutoriales</a></li><li class="node-tree-item" aria-expanded="true" data-id="arnold_for_maya_render_settings_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_render_settings_html.html" data-type="guid" href="render_settings.html">Configuración de renderizado de Arnold</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" data-id="arnold_for_maya_render_settings_am_Common_Output_html" role="treeitem"><a href="render_settings_common.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_am_Common_Output_html.html" data-type="guid" href="render_settings_common.html">Común (Salida)</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_render_settings_arnold_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings_arnold.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_arnold_html.html" data-type="guid" href="render_settings_arnold.html">Renderizador Arnold</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_render_settings_system_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings_system.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_system_html.html" data-type="guid" href="render_settings_system.html">Sistema</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_render_settings_aovs_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings_aovs.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_aovs_html.html" data-type="guid" href="render_settings_aovs.html">AOV</a></li><li class="node-tree-item" data-id="arnold_for_maya_render_settings_am_Diagnostics_html" role="treeitem" aria-selected="true"><a href="render_settings_diagnostics.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_am_Diagnostics_html.html" data-type="guid" href="render_settings_diagnostics.html">Diagnóstico</a></li></ul></li><li class="node-tree-item" data-id="arnold_for_maya_am_Cameras_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Cameras_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Cameras_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Cameras_html">Cámaras</a></li><li class="node-tree-item" data-id="arnold_for_maya_am_Lights_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Lights_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Lights_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Lights_html">Luces</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shaders_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shaders_html">Sombreadores</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_shapes_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shapes_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_shapes_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shapes_html">Formas</a></li><li class="node-tree-item" data-id="arnold_for_maya_textures_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_textures_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_textures_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_textures_html">Texturas</a></li><li class="node-tree-item" data-id="arnold_for_maya_am_Operators_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Operators_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Operators_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Operators_html">Operadores</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_override_sets_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_override_sets_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_override_sets_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_override_sets_html">Anular conjuntos</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_rendering_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_rendering_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_rendering_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_rendering_html">Representación</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_utils_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_utils_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_utils_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_utils_html">Servicios públicos</a></li><li class="node-tree-item" data-id="arnold_for_maya_faq_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_faq_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_faq_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_faq_html">Preguntas frecuentes</a></li><li class="node-tree-item" data-id="arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html">Primeros pasos con Arnold GPU</a></li></ul></li></ul></li><li class="node-tree-item" aria-expanded="false" data-id="AR-DevGuide_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Guía para desarrolladores de Arnold</a></li></ul></div></div></div></div></div>
+<div class="ui-after-toc"></div>
+<div class="ui-back-to"></div>
+<div class="ui-before-content"></div>
+<div class="ui-content-wrap"><div data-athena-component="ContentLoader"><article itemscope="" itemtype="http://schema.org/TechArticle" class="wbh-caas-viewer" data-source="CloudHelp" data-id="arnold_for_maya_render_settings_am_Diagnostics_html" data-publishdate=""><div class="caas"><div data-athena-component="Sharing"><div class="ui-widget-sharing ui-dropdown">
+<div class="ui-dropdown__trigger" tabindex="0" role="button" aria-haspopup="true">Compartir</div>
+<ul class="ui-dropdown__list" role="menu" hidden="hidden" aria-hidden="true" tabindex="-1">
+<li><a role="menuitem" href="mailto:?subject=Help%20%7C%20Diagnostics%20%7C%20Autodesk&amp;body=Help%20%7C%20Diagnostics%20%7C%20Autodesk%0D%0Ahttps%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_render_settings_am_Diagnostics_html" title="Share this page via Email" data-type="email">Correo electrónico</a></li>
+<li role="menuitem" tabindex="0" data-type="facebook" data-item-value="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_render_settings_am_Diagnostics_html" title="Share this page on Facebook">Facebook</li>
+<li role="menuitem" tabindex="0" data-type="twitter" data-item-value="https://twitter.com/intent/tweet?source=webclient&amp;text=Help%20%7C%20Diagnostics%20%7C%20Autodesk&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_render_settings_am_Diagnostics_html" title="Share this page on Twitter">Gorjeo</li>
+<li role="menuitem" tabindex="0" data-type="linkedin" data-item-value="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_render_settings_am_Diagnostics_html&amp;source=help.autodesk.com" title="Share this page on LinkedIn">LinkedIn</li></ul></div></div><div class="caas_body">
+  <a name="top"></a>
+  
+  
+  
+
+  <div class="body_content" id="body-content">
+  
+
+
+<div class="head-block"><h1 itemprop="headline">Diagnóstico - Arnold para Maya</h1></div>
+<div class="arnold-note">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead>
+<tr>
+<th translate="no" class="notranslate">Further Reading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ver<a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_render_settings_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_render_settings_html">Configuración de renderizado</a>en el<strong translate="no" class="notranslate">Arnold User Guide</strong></td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p><img src="images/mtoa_diagnostics_1.png" alt=""></p>
+<p>Estas configuraciones lo ayudarán a monitorear, solucionar problemas y optimizar sus renderizados de Arnold.</p>
+<h2 id="log">Registro</h2><p>Arnold puede generar un registro que informe todos los pasos necesarios para renderizar una imagen y cualquier advertencia y error encontrado por el renderizador. Este registro también proporciona estadísticas detalladas que son útiles para depurar, optimizar y comparar renderizados.</p>
+<ul>
+<li>El registro de Arnold proporciona estadísticas detalladas que son útiles para depurar, optimizar y comparar renderizados. Es lo primero que debe examinar si encuentra errores y, normalmente, la primera información que debe enviar al soporte.</li>
+<li>Puedes abrir un<em translate="no" class="notranslate">Arnold Render Logs</em>ventana directamente desde el<a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_rendering_am_Arnold_RenderView_Window_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_rendering_am_Arnold_RenderView_Window_html">Vista de renderizado de Arnold</a>ventana donde puede ver una versión fácil de leer del registro de Arnold.</li>
+<li>Tenga en cuenta que se guardará un archivo de registro individual para cada cuadro de animación que se haya renderizado.</li>
+</ul>
+<h3 id="verbosity-level">Nivel de detalle</h3><p>Especifica la cantidad de información en los mensajes de registro, siendo las Advertencias la menor y la Depuración la mayor:</p>
+<ul>
+<li><ul>
+<li><strong translate="no" class="notranslate">Errors:</strong>Mostrar solo errores.</li>
+<li><strong translate="no" class="notranslate">Warnings (default):</strong>Mostrar mensajes de error y advertencia.</li>
+<li><strong translate="no" class="notranslate">Info:</strong>Muestra errores, advertencias, estadísticas y cualquier información que no ralentice el renderizado.</li>
+<li><strong translate="no" class="notranslate">Debug:</strong>Mostrar toda la información. Tenga cuidado al utilizar este modo ya que los tiempos de renderizado pueden aumentar.</li>
+</ul>
+</li>
+</ul>
+<h3 id="console">Consola</h3><p>Muestra el registro en la ventana de salida de Maya (en Windows). En OSX o Linux, si inicia Maya desde una ventana de terminal, el registro se envía a esa ventana de terminal (de lo contrario, haga clic en la casilla Archivo para enviar el registro a un archivo).</p>
+<p>En Windows, si inicia Maya usando el menú Inicio de Windows, es posible que no vea el registro de Arnold en la ventana de salida. Si esto sucede, puede iniciar Maya desde la línea de comando (y luego el registro de Arnold aparecerá en la ventana de salida) o habilitar el registro de archivos.</p>
+<h3 id="file">Archivo</h3><p>Si está habilitado, se escribe un registro en el archivo especificado.</p>
+<h3 id="filename">Nombre de archivo</h3><p>Especifica la ruta de salida para los archivos de registro de Arnold. Puede utilizar variables de entorno. Puede utilizar padding () en el nombre del archivo.</p>
+<h3 id="max-warnings">Máx. Advertencias</h3><p>Limita la cantidad de mensajes de advertencia (de un tipo similar) que se envían al registro.</p>
+<h3 id="mtoa-translation-info">Información de traducción de MtoA:</h3><p>Vuelca mensajes de depuración de MtoA durante las actualizaciones de IPR, etc.</p>
+<h3 id="startup-log-verbosity">Detalle del registro de inicio</h3><p>Es posible utilizar una variable de entorno Maya para controlar la detalle del registro al cargar el complemento MtoA. Para hacer esto debes agregar el siguiente texto al archivo Maya.env. Por ejemplo:</p>
+<pre class="pre codeblock"><code class="prettyprint prettyprinted notranslate" style="" translate="no"><span class="pln">MTOA_STARTUP_LOG_VERBOSITY </span><span class="pun">=</span><span class="pln"> </span><span class="lit">3</span></code></pre><p>Hay 4 niveles para este registro:</p>
+<p><strong translate="no" class="notranslate">0</strong>Nada.</p>
+<p><strong translate="no" class="notranslate">1</strong>Advertencias y errores.</p>
+<p><strong translate="no" class="notranslate">2</strong>Advertencias, errores e información (cuántas extensiones registramos, cuántos nodos de sombreado se crean, qué complemento se carga).</p>
+<p><strong translate="no" class="notranslate">3</strong>Todo.</p>
+
+<div class="callout callout-note">
+<div class="callout-title"><i class="callout-icon fa fa-pencil" aria-hidden="true"></i>Nota:</div>
+<div class="callout-body">
+
+<p>Tenga en cuenta que primero debe ejecutar Maya a través de la línea de comando o un archivo por lotes para ver el registro en la ventana de salida de Maya (Windows) o en la consola (Linux).</p>
+
+</div></div>
+
+<h2 id="statistics">Estadísticas</h2><p>Un amplio conjunto de herramientas que le permiten identificar fácilmente problemas de rendimiento y optimizar los renderizados. Se pueden generar estadísticas de tiempo adicionales organizadas por nodos y categorías en informes visuales basados ​​en HTML o archivos JSON. Esto hace posible saber qué objetos son más caros de renderizar y qué partes del renderizador tomaron más tiempo.</p>
+<h2 id="html-report">Informe HTML</h2><img src="images/ac_741_renderstats.png" width="600px">
+
+<p>Arnold Render Report es una herramienta de visualización para revisar gráficos y estadísticas como el tiempo de fotograma, el uso de memoria y las estadísticas de textura de una imagen renderizada. Habilite el Informe HTML para generar un archivo HTML que incluya todas las estadísticas de renderizado.</p>
+<h3 id="file-path">Ruta del archivo</h3><p>La ruta del archivo donde se escribirá el informe HTML de Arnold. Puede incluir variables de entorno (y en Linux, la tilda)</p>
+<h3 id="view-report">Ver informe</h3><p>Abre el informe HTML en un navegador web.</p>
+<h2 id="json-statistics">Estadísticas JSON</h2><p>Crea un archivo json con las estadísticas de renderizado y la información que puede ver en un registro de Arnold. Si usas<strong translate="no" class="notranslate">append</strong>En el modo, obtienes un archivo con las estadísticas separadas para cada renderizado (por ejemplo, cada cuadro en una secuencia o cada paso en un renderizado IPR).</p>
+<h3 id="file-path">Ruta del archivo</h3><p>La ruta del archivo JSON donde se escribirán las estadísticas.</p>
+<h3 id="stats-mode">Modo de estadísticas</h3><p>En<strong translate="no" class="notranslate">append</strong>modo, cada renderizado se agrega a las estadísticas. En<strong translate="no" class="notranslate">overwrite</strong>modo, obtienes solo el último renderizado.</p>
+<h2 id="profile">Perfil</h2><p>Guarda visualizaciones detalladas de perfiles generando información de seguimiento en un archivo, como "my_profile.json". Luego puede cargar el archivo en el navegador web Google Chrome usando<a href="https://ui.perfetto.dev/" target="_blank">https://ui.perfetto.dev/</a>o en<a href="https://www.speedscope.app/" target="_blank">https://www.speedscope.app/</a>.</p>
+<h3 id="profile-file-path">Ruta del archivo de perfil</h3><p>La ruta del archivo donde se escribirá el perfil.</p>
+<h2 id="error-handling">Manejo de errores</h2><h3 id="abort-on-error">Cancelar en caso de error</h3><p>Si se establece, la renderización se detendrá tan pronto como se detecte un error. Esta es la configuración recomendada. En general, no debe ignorar mensajes de error importantes, o correrá el riesgo de fallas, artefactos de representación y comportamiento indefinido.</p>
+<h3 id="texture-error-color">Color de error de textura</h3><p>Color utilizado para informar errores de textura.</p>
+<h3 id="nan-error-color">Color de error de NaN</h3><p>Color utilizado para informar NaN.</p>
+<p>Las escenas que contienen una malla defectuosa se volverán verdes. Las escenas que contienen un sombreador incorrecto se mostrarán en color magenta.</p>
+<h2 id="user-options-override">Opciones de usuario (anulación)</h2><p>Esta es una propiedad de propósito general, que consta de una cadena. Este campo de cadena se puede configurar para anular cualquier parámetro de un nodo central de Arnold. Esto le permite, por ejemplo, acceder y configurar los parámetros principales de Arnold que actualmente no están expuestos en la interfaz de usuario. La propiedad se puede aplicar a polimallas, cabello y luces.</p>
+<p>Esta es una opción poderosa y debe usarse con cierto cuidado. La cadena se pasa directamente al nodo Arnold y depende del usuario comprender completamente los parámetros que se configuran.</p>
+<p>Por ejemplo, si es importante obtener renderizados más nítidos, puede configurar<em translate="no" class="notranslate">texture_max_sharpen</em>a 1,5.</p>
+<p>Puede consultar la lista de parámetros que tiene un nodo central de Arnold utilizando un<a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_rendering_ac_cl_rendering_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_rendering_ac_cl_rendering_html">patada</a>. Por ejemplo, puede obtener los nombres de los atributos de un nodo Polymesh usando:</p>
+<p><strong translate="no" class="notranslate"><code translate="no" class="notranslate">kick -info polymesh</code></strong></p>
+<p>Consulte siempre los nodos principales de Arnold (consulte la parte inferior de la página) y no el nombre del parámetro como se expone en el complemento Arnold.</p>
+<p>Si desea configurar varios parámetros de Arnold en un<em translate="no" class="notranslate">user_options</em>cadena, puede usar cualquier espacio en blanco (espacios, tabulaciones, líneas nuevas, por ejemplo, \n) que usaría en un archivo ASS real.</p>
+<p><img src="images/mtoa_diagnostics_2.png" alt=""></p>
+<p><sub><strong translate="no" class="notranslate">'kick -info polymesh' parameters available through</strong></sub></p>
+<h2 id="feature-overrides">Anulaciones de funciones</h2><p>Este grupo de interruptores le permite desactivar una serie de funciones de renderizado importantes. Al desactivar selectivamente algunas funciones, puedes tener una idea de dónde pasa la mayor parte del tiempo el renderizador, lo que ayuda a optimizar las escenas. La iluminación o el desarrollo de apariencia podrían acelerarse habilitando<em translate="no" class="notranslate">ignore_textures</em>o<em translate="no" class="notranslate">ignore_shaders</em>Por ejemplo. Esto también es útil para aislar errores y artefactos durante la depuración. Tenga en cuenta que no todas estas opciones son interactivas; algunas de ellas pueden requerir que se actualice/exporte toda la escena.</p>
+<h3 id="force-shader-assignments-translation-of-shading-engines">Forzar asignaciones de sombreadores (traducción de motores de sombreado)</h3><p>Obliga a MtoA a exportar nodos de forma con un enlace de sombreado. Esto le permite mantener sus formas y sombreadores en archivos ASS separados. Por ejemplo, podría tener un sustituto que cargue las formas y un segundo sustituto que cargue los sombreadores. Siempre que los nodos de forma incluyan enlaces a los sombreadores, Arnold resolverá los enlaces y representará las formas con los sombreadores adecuados.</p>
+
+  <div class="related-links">
+  
+    <div class="familylinks">
+      <div class="parentLink">
+        <strong translate="no" class="notranslate">Parent page:</strong> <a class="link" href="render_settings.html" data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_render_settings_html.html" href="render_settings.html">Configuración de renderizado de Arnold</a>
+      </div>
+  
+    </div>
+  
+    </div></div>
+
+    
+
+</div></div></article><div class="was-this-helpful"><div class="was-this-helpful__container" lang="en"><h3 class="was-this-helpful__title" id="title-wtih-50a4fafddc1e4d2ab780f7b95cadb096">¿Fue útil esta información?</h3><ul role="radiogroup" aria-labelledby="title-wtih-50a4fafddc1e4d2ab780f7b95cadb096" class="was-this-helpful__actions"><li role="presentation"><input type="radio" name="wtih-choice" value="true" id="radio-wtih-50a4fafddc1e4d2ab780f7b95cadb096-yes"><label class="was-this-helpful__button" for="radio-wtih-50a4fafddc1e4d2ab780f7b95cadb096-yes" tabindex="0">Sí</label></li><li role="presentation"><input type="radio" name="wtih-choice" value="false" id="radio-wtih-50a4fafddc1e4d2ab780f7b95cadb096-no"><label class="was-this-helpful__button" for="radio-wtih-50a4fafddc1e4d2ab780f7b95cadb096-no" tabindex="0">No</label></li></ul><div class="was-this-helpful__status" aria-hidden="true"></div><form class="was-this-helpful__feedback" aria-hidden="true"></form></div></div></div></div></div></div></div></section><div id="ui-footer-area"><div data-athena-component="Footer"><footer id="athena-footer" role="contentinfo">
+<div class="akn-logo"><a class="cc-logo" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener" role="presentation" title="Creative Commons License"></a>
+<p>Salvo que se indique lo contrario, este trabajo tiene la licencia<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank">Licencia Creative Commons Atribución-No Comercial-CompartirIgual 3.0 Unported</a>. Por favor vea el<a href="https://autodesk.com/creativecommons" target="_blank">Preguntas frecuentes sobre Creative Commons de Autodesk</a>para más información.</p><nav><ul><li><a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement" target="_blank">Declaración de privacidad</a></li><li><a href="https://www.autodesk.com/company/legal-notices-trademarks" target="_blank">Avisos legales y marcas comerciales</a></li><li><a href="https://www.autodesk.com/company/license-compliance/report-noncompliance" target="_blank">Informar incumplimiento</a></li><li><span class="copyright-notice">© 2025 Autodesk Inc. Todos los derechos reservados</span></li></ul></nav></div></footer></div></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

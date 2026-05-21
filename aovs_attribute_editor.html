@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Attribute Editor | Arnold Render Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'es',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Toggle for Mobile -->
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        
+        <div id="google_translate_element" style="display:none;"></div>
+        
+        
+    <nav class="sidebar">
+      <h2>Arnold Docs</h2>
+      <ul class="nav-menu">
+        <li class="nav-item has-submenu ">
+          <a href="#" class="submenu-header">Standard Surface</a>
+          <ul class="submenu">
+            <li><a href="index.html" >Standard Surface</a></li>
+            <li><a href="base.html" >Base</a></li>
+            <li><a href="specular.html" >Specular</a></li>
+            <li><a href="transmission.html" >Transmission</a></li>
+            <li><a href="subsurface.html" >Subsurface</a></li>
+            <li><a href="coat.html" >Coat</a></li>
+            <li><a href="sheen.html" >Sheen</a></li>
+            <li><a href="emission.html" >Emission</a></li>
+            <li><a href="thinfilm.html" >Thin Film</a></li>
+            <li><a href="geometry.html" >Geometry</a></li>
+            <li><a href="matte.html" >Matte</a></li>
+            <li><a href="aovs_id.html" >AOVs (ID)</a></li>
+            <li><a href="advanced.html" >Advanced</a></li>
+            <li><a href="bump_normal.html" >Bump and Normal Mapping</a></li>
+            <li><a href="specular_brdf.html" >Specular BRDF</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-submenu open">
+          <a href="#" class="submenu-header">Arnold Render Settings</a>
+          <ul class="submenu">
+            <li><a href="render_settings.html" >Arnold Render Settings</a></li>
+            <li><a href="render_settings_common.html" >Common (Output)</a></li>
+            
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">Arnold Renderer</a>
+              <ul class="submenu">
+                <li><a href="render_settings_arnold.html" >Arnold Renderer</a></li>
+                <li><a href="arnold_sampling.html" >Sampling</a></li>
+                <li><a href="arnold_sample_filtering.html" >Sample Filtering</a></li>
+                <li><a href="arnold_advanced.html" >Advanced</a></li>
+                <li><a href="arnold_ray_depth.html" >Ray Depth</a></li>
+                <li><a href="arnold_environment.html" >Environment</a></li>
+                <li><a href="arnold_motion_blur.html" >Motion Blur</a></li>
+                <li><a href="arnold_lights.html" >Lights</a></li>
+                <li><a href="arnold_textures.html" >Textures</a></li>
+                <li><a href="arnold_subdivision.html" >Subdivision</a></li>
+                <li><a href="arnold_imagers.html" >Imagers</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">System</a>
+              <ul class="submenu">
+                <li><a href="render_settings_system.html" >System</a></li>
+                <li><a href="system_device_selection.html" >Device Selection</a></li>
+                <li><a href="system_render_settings.html" >Render Settings</a></li>
+                <li><a href="system_maya_integration.html" >Maya Integration</a></li>
+                <li><a href="system_search_path.html" >Search Path</a></li>
+                <li><a href="system_licensing.html" >Licensing</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item has-submenu open">
+              <a href="#" class="submenu-header sub-header">AOVs</a>
+              <ul class="submenu">
+                <li><a href="render_settings_aovs.html" >AOVs</a></li>
+                <li><a href="aovs_attribute_editor.html" class="active">The Attribute Editor</a></li>
+                <li><a href="aovs_cryptomatte.html" >Cryptomatte</a></li>
+              </ul>
+            </li>
+
+            <li><a href="render_settings_diagnostics.html" >Diagnostics</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+        
+        <main class="content">
+            <div class="content-wrapper">
+                <div id="ui-header-area"><div data-athena-component="Header"><header role="banner">
+<ul id="ui-user-area">
+<li class="ui-nav-home"><a rel="home" href="."><span class="button-text">Inicio de ayuda</span></a></li><li class="ui-nav-identity"><div data-athena-component="Auth"><button type="button" class="ui-identity-sign-in">Iniciar sesión</button></div></li><li class="ui-nav-language"><div data-athena-component="LanguageSelector"><div class="ui-dropdown" data-value="ENU">
+<div class="ui-dropdown__trigger" role="button" aria-haspopup="true" aria-expanded="false" tabindex="0"><span>Inglés (EE.UU.)</span></div>
+<ol role="listbox" class="ui-dropdown__list" hidden="" aria-hidden="true" tabindex="-1"><li data-index="0" role="option" data-item-value="ENU" tabindex="0" aria-selected="true">Inglés (EE.UU.)</li><li data-index="1" role="option" data-item-value="CHS" tabindex="0">简体中文</li><li data-index="2" role="option" data-item-value="JPN" tabindex="0">日本語</li></ol></div></div></li></ul>
+<div id="ui-header">
+<div class="ui-product-title"><a rel="home" href="."><img src="images/product-title.png" alt=""></a></div></div>
+<div id="ui-search-field"><div data-athena-component="SearchField"><form class="ui-search-field ui-dropdown" method="GET" action="." role="search">
+<input type="text" name="query" aria-label="Search" placeholder="Enter a keyword" class="ui-dropdown__trigger" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" spellcheck="true">
+<button aria-label="Submit" type="submit" tabindex="-1"></button>
+<button aria-label="Clear" type="reset" tabindex="-1"></button><div class="ui-dropdown__list" role="listbox" hidden="" aria-hidden="true"><ol tabindex="-1"></ol></div></form></div></div></header></div></div><section id="ui-main-area" class="browser">
+<div id="ui-content-area" role="main" class=""><div data-athena-component="ContentPane"><div class="ui-content-panel" role="tabpanel" aria-hidden="false" tabindex="-1">
+<div class="toc ui-sidebar"><div data-athena-component="TableOfContents" class="sidebar-panel-container"><div class="ui-contents-panel ui-tab-panel"><button class="ui-sidebar-toggle ui-smallscreen" aria-label="Toggle sidebar" tabindex="-1"></button>
+<div class="node-tree-overflow" tabindex="-1">
+<div class="node-tree-container" role="navigation"><ul class="node-tree" role="tree" tabindex="-1"><li class="node-tree-item" aria-expanded="false" data-id="AR-Core_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Guía del usuario de Arnold</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-3DSMax_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnoldo para 3DS Max</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Houdini_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnoldo para Houdini</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Cinema4D_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold para Cine 4D</a></li><li class="node-tree-item" aria-expanded="false" data-id="AR-Katana_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnold para Katana</a></li><li class="node-tree-item" aria-expanded="true" data-id="AR-Maya_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Arnoldo para Maya</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" aria-expanded="true" data-id="arnold_for_maya_am_Arnold_for_Maya_User_Guide_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Arnold_for_Maya_User_Guide_html" data-url="/cloudhelp/ENU/AR-Maya/files/arnold_for_maya_am_Arnold_for_Maya_User_Guide_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Arnold_for_Maya_User_Guide_html">Guía del usuario de Arnold para Maya</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_release_notes_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_release_notes_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_release_notes_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_release_notes_html">Notas de la versión</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_getting_started_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_getting_started_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_getting_started_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_getting_started_html">Empezando</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_tutorials_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_tutorials_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_tutorials_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_tutorials_html">Tutoriales</a></li><li class="node-tree-item" aria-expanded="true" data-id="arnold_for_maya_render_settings_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_render_settings_html.html" data-type="guid" href="render_settings.html">Configuración de renderizado de Arnold</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" data-id="arnold_for_maya_render_settings_am_Common_Output_html" role="treeitem"><a href="render_settings_common.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_am_Common_Output_html.html" data-type="guid" href="render_settings_common.html">Común (Salida)</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_render_settings_arnold_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings_arnold.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_arnold_html.html" data-type="guid" href="render_settings_arnold.html">Renderizador Arnold</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_render_settings_system_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings_system.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_system_html.html" data-type="guid" href="render_settings_system.html">Sistema</a></li><li class="node-tree-item" aria-expanded="true" data-id="arnold_for_maya_render_settings_aovs_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="render_settings_aovs.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_aovs_html.html" data-type="guid" href="render_settings_aovs.html">AOV</a><ul class="node-tree" role="group" tabindex="-1"><li class="node-tree-item" data-id="arnold_for_maya_aovs_am_The_Attribute_Editor_html" role="treeitem" aria-selected="true"><a href="aovs_attribute_editor.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/aovs/arnold_for_maya_aovs_am_The_Attribute_Editor_html.html" data-type="guid" href="aovs_attribute_editor.html">El editor de atributos</a></li><li class="node-tree-item" data-id="arnold_for_maya_aovs_am_Cryptomatte_html" role="treeitem"><a href="aovs_cryptomatte.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/aovs/arnold_for_maya_aovs_am_Cryptomatte_html.html" data-type="guid" href="aovs_cryptomatte.html">Criptomata</a></li></ul></li><li class="node-tree-item" data-id="arnold_for_maya_render_settings_am_Diagnostics_html" role="treeitem"><a href="render_settings_diagnostics.html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_am_Diagnostics_html.html" data-type="guid" href="render_settings_diagnostics.html">Diagnóstico</a></li></ul></li><li class="node-tree-item" data-id="arnold_for_maya_am_Cameras_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Cameras_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Cameras_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Cameras_html">Cámaras</a></li><li class="node-tree-item" data-id="arnold_for_maya_am_Lights_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Lights_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Lights_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Lights_html">Luces</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_shaders_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shaders_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_shaders_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shaders_html">Sombreadores</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_shapes_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shapes_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_shapes_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_shapes_html">Formas</a></li><li class="node-tree-item" data-id="arnold_for_maya_textures_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_textures_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_textures_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_textures_html">Texturas</a></li><li class="node-tree-item" data-id="arnold_for_maya_am_Operators_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Operators_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Operators_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Operators_html">Operadores</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_override_sets_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_override_sets_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_override_sets_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_override_sets_html">Anular conjuntos</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_rendering_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_rendering_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_rendering_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_rendering_html">Representación</a></li><li class="node-tree-item" aria-expanded="false" data-id="arnold_for_maya_utils_html" role="treeitem"><span class="expand-collapse" role="button"></span><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_utils_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_utils_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_utils_html">Servicios públicos</a></li><li class="node-tree-item" data-id="arnold_for_maya_faq_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_faq_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_faq_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_faq_html">Preguntas frecuentes</a></li><li class="node-tree-item" data-id="arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html" role="treeitem"><a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html" data-url="/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html.html" data-type="guid" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_am_Getting_Started_with_Arnold_GPU_html">Primeros pasos con Arnold GPU</a></li></ul></li></ul></li><li class="node-tree-item" aria-expanded="false" data-id="AR-DevGuide_id" role="treeitem"><span class="expand-collapse" role="button"></span><a role="button" tabindex="0">Guía para desarrolladores de Arnold</a></li></ul></div></div></div></div></div>
+<div class="ui-after-toc"></div>
+<div class="ui-back-to"></div>
+<div class="ui-before-content"></div>
+<div class="ui-content-wrap"><div data-athena-component="ContentLoader"><article itemscope="" itemtype="http://schema.org/TechArticle" class="wbh-caas-viewer" data-source="CloudHelp" data-id="arnold_for_maya_aovs_am_The_Attribute_Editor_html" data-publishdate=""><div class="caas"><div data-athena-component="Sharing"><div class="ui-widget-sharing ui-dropdown">
+<div class="ui-dropdown__trigger" tabindex="0" role="button" aria-haspopup="true">Compartir</div>
+<ul class="ui-dropdown__list" role="menu" hidden="hidden" aria-hidden="true" tabindex="-1">
+<li><a role="menuitem" href="mailto:?subject=Help%20%7C%20The%20Attribute%20Editor%20%7C%20Autodesk&amp;body=Help%20%7C%20The%20Attribute%20Editor%20%7C%20Autodesk%0D%0Ahttps%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_aovs_am_The_Attribute_Editor_html" title="Share this page via Email" data-type="email">Correo electrónico</a></li>
+<li role="menuitem" tabindex="0" data-type="facebook" data-item-value="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_aovs_am_The_Attribute_Editor_html" title="Share this page on Facebook">Facebook</li>
+<li role="menuitem" tabindex="0" data-type="twitter" data-item-value="https://twitter.com/intent/tweet?source=webclient&amp;text=Help%20%7C%20The%20Attribute%20Editor%20%7C%20Autodesk&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_aovs_am_The_Attribute_Editor_html" title="Share this page on Twitter">Gorjeo</li>
+<li role="menuitem" tabindex="0" data-type="linkedin" data-item-value="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_for_maya_aovs_am_The_Attribute_Editor_html&amp;source=help.autodesk.com" title="Share this page on LinkedIn">LinkedIn</li></ul></div></div><div class="caas_body">
+  <a name="top"></a>
+  
+  
+  
+
+  <div class="body_content" id="body-content">
+  
+
+
+
+
+
+<div class="head-block"><h1 itemprop="headline">El editor de atributos - Arnold para Maya</h1></div><p><img src="images/Arnold-logo-small.jpg" alt="">Ver<a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_render_settings_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_render_settings_html">Configuración de renderizado</a>en el<strong translate="no" class="notranslate">Arnold User Guide</strong></p>
+<p><img src="images/1_aov_attribute_editor.png" alt=""></p>
+<p>Cada AOV tiene un nodo asociado. Puede utilizar el editor de atributos para examinar estos nodos con más detalle.</p>
+<h2 id="aov-attributes">Atributos AOV</h2><h3 id="enabled">Habilitado</h3><p>El AOV solo se escribirá en el disco si este atributo está marcado (incluso si el AOV está en la lista activa).</p>
+<h3 id="name">Nombre</h3><p>El nombre del AOV: formará parte del nombre en el disco. Inicialmente, esto solo toma el nombre de los nombres estándar que se muestran en el navegador AOV, pero puede modificar el nombre según sea necesario (probablemente debería elegir un nombre que le permita saber qué tipo de AOV es). Tenga en cuenta que puede agregar un prefijo a este nombre utilizando el atributo Prefijo.</p>
+<h3 id="data-type">Tipo de datos</h3><p>El tipo de datos que se escribirán en el AOV: rgba, float, vector, etc. Arnold normalmente especificará un tipo predeterminado para cada AOV, por lo que no es necesario configurarlo explícitamente. Tenga en cuenta que los atributos en la pestaña 'Comportamiento del nodo' son atributos mayas estándar comunes a todos los nodos de la escena.</p>
+<h3 id="denoise">Eliminar ruido</h3><p>Para usar con el<em translate="no" class="notranslate">Optix</em>Eliminador de ruido (pestaña Sistema). Este filtro se puede aplicar a cualquier AOV como un filtro normal.</p>
+<h3 id="camera-batch-only">Cámara (solo lote)</h3><p>Esto se puede utilizar para configurar una cámara específica en un AOV. Esto sólo funciona con renderizados por lotes.</p>
+<h2 id="light-groups">Grupos de luces</h2><p>La contribución de múltiples fuentes de luz se puede escribir en AOV separados cuando pertenecen al mismo grupo de luces. Un grupo de luces puede tener varias luces, pero una luz puede pertenecer a un solo grupo. El grupo está definido por<em translate="no" class="notranslate">AOV light group</em>Parámetro de la luz. Los grupos de luces disponibles se enumeran a la derecha del cuadro de diálogo; puede seleccionar qué grupos de luces representan los AOV seleccionados. Cada grupo de luces seleccionado representa un nuevo AOV con el nombre del grupo de luces como sufijo (por ejemplo,<em translate="no" class="notranslate">diffuse_direct_group01, specular_direct_group02, sss_default</em>). El grupo llamado<strong translate="no" class="notranslate"><em translate="no" class="notranslate">default</em></strong>contiene aquellas luces que no pertenecen a ningún grupo (el parámetro<strong translate="no" class="notranslate">AOV light group</strong>está vacío).</p>
+<p><img src="images/2a_aov_attribute_editor.jpg" alt=""></p>
+<p><sub><strong translate="no" class="notranslate">AOV Light Group named 'red' in light (left). 'Red' Light Group selected in AOV (right).</strong></sub></p>
+<p>Además del<code translate="no" class="notranslate">&lt;L.'groupname'&gt;</code>sintaxis, cualquier LPE integrado o personalizado se puede dividir en múltiples AOV para generar un subconjunto de luces con un grupo de AOV específico asignado en el<code translate="no" class="notranslate">light.aov</code>parámetro. Para esto, se debe agregar un sufijo al nombre LPE AOV en<code translate="no" class="notranslate">options.outputs</code>.</p>
+<pre class="pre codeblock"><code class="prettyprint prettyprinted notranslate" style="" translate="no"><span class="pln"> outputs </span><span class="str">"diffuse RGB filter driver"</span><span class="pln">            </span><span class="com"># all lights in one AOV</span><span class="pln">
+outputs </span><span class="str">"diffuse_* RGB filter driver"</span><span class="pln">          </span><span class="com"># output multiple AOVs, one for each light group</span><span class="pln">
+outputs </span><span class="str">"diffuse_groupname RGB filter driver"</span><span class="pln">  </span><span class="com"># only light in AOV group "groupname"</span><span class="pln">
+outputs </span><span class="str">"diffuse_default RGB filter driver"</span><span class="pln">    </span><span class="com"># only lights with no AOV group assigned </span></code></pre><h4 id="light-group-example">Ejemplo de grupo de luces</h4><p>En este ejemplo, una esfera está iluminada por tres luces, una azul, una roja y una verde. Las luces azul y roja tienen diferentes<em translate="no" class="notranslate">AOV light groups</em>definido mientras la luz verde no pertenece a ningún grupo.<br><br>"<code translate="no" class="notranslate">default</code>" es el hermoso AOV que está iluminado por luces, no en ningún grupo de luces AOV. "<code translate="no" class="notranslate">RGBA_default</code>" + "<code translate="no" class="notranslate">RGBA_red</code>" + "<code translate="no" class="notranslate">RGBA_blue</code>" proporciona el pase de belleza RGBA total.</p>
+<p><img src="images/3_aov_attribute_editor.png" alt=""></p>
+<p><strong translate="no" class="notranslate"><sub>Beauty, RGBA_red, RGBA_blue, RGBA_default (green light is not in an AOV group)</sub></strong></p>
+<p>Se admiten un máximo de 16 AOV de luz diferentes, aunque un AOV determinado puede contener un conjunto de cualquier número de luces.</p>
+<h3 id="global-aov">AOV global</h3><p>Genera un AOV de belleza que contiene aquellas luces que no pertenecen a ningún grupo.</p>
+<h3 id="all-light-groups">Todos los grupos de luces</h3><p>Genera un AOV por cada grupo de luces en la escena. Cuando la casilla de verificación<em translate="no" class="notranslate">All Light Groups</em>está habilitada, se representará cada uno de los grupos de luces. De lo contrario, solo se representarán los seleccionados be rendered. With Batch rendering, it will output everything in the same EXR file with different channels, one for each light group.</p>
+<h2 id="custom-aov">Custom AOV</h2><h3 id="shader">Shader</h3><p>You can write the output of a shader to a custom AOV. To have the results of a shader in a custom AOV, add a<strong translate="no" class="notranslate">Custom AOV</strong>and connect any shader to the<strong translate="no" class="notranslate">Shader</strong>parameter in the attribute editor. The output of the connected shader is automatically written to the AOV (MtoA automatically adds the required AiWrite sombreador para usted</p>
+<p><img src="images/am-custom-aov-utility-mask.png" alt=""></p>
+<p><sub><strong translate="no" class="notranslate">Utility shader added to Custom AOV</strong></sub></p>
+<p><strong translate="no" class="notranslate">A tutorial that shows how to create a <em translate="no" class="notranslate">Custom AOV</em> can be found <a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_aovs_am_Custom_Motion_Vector_AOV_with_Motion_Vector_shader_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_for_maya_aovs_am_Custom_Motion_Vector_AOV_with_Motion_Vector_shader_html">here</a>.</strong></p>
+<h3 id="light-path-expressions">Expresiones de ruta de luz</h3><p>Puede definir expresiones de ruta de luz personalizadas<a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_output_aovs_ac_expression_aovs_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_output_aovs_ac_expression_aovs_html">Light Path Expressions</a>escribir componentes de iluminación en AOV separados usando el siguiente método:</p>
+<ul>
+<li>Agregue un AOV personalizado y asegúrese de que esté seleccionado en el<em translate="no" class="notranslate">Active AOVs</em>lista.</li>
+<li>Luego puede configurar el LPE en el editor de atributos.</li>
+</ul>
+<p><img src="images/4_aov_attribute_editor.png" alt=""></p>
+<p><sub><strong translate="no" class="notranslate">Diffuse LPE set in Custom AOV in attribute editor</strong></sub></p>
+<p>Para elegir el tipo de LPE, haga clic en el icono a la derecha de 'Light Path Expression'. Verá una lista de AOV disponibles (con sus<a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_output_aovs_ac_expression_aovs_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_output_aovs_ac_expression_aovs_html">LPE</a>asociados).</p>
+<p><img src="images/5_aov_attribute_editor.png" alt=""></p>
+
+<div class="callout callout-note">
+<div class="callout-title"><i class="callout-icon fa fa-pencil" aria-hidden="true"></i>Nota:</div>
+<div class="callout-body">
+
+<p>Se pueden encontrar otras expresiones de Light Path<a href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_output_aovs_ac_expression_aovs_html" href="https://help.autodesk.com/view/ARNOL/ENU/?guid=arnold_user_guide_ac_output_aovs_ac_expression_aovs_html">aquí</a>.</p>
+
+</div></div>
+
+<h2 id="arnold-driver-advanced-output">Salida avanzada del controlador Arnold</h2><p><img src="images/6_aov_attribute_editor.png" alt=""></p>
+<h3 id="override-path-prefix">Anular prefijo de ruta</h3><p>Anula el prefijo de nombre de archivo Maya para AOV.</p>
+<h3 id="output-mode">Modo de salida</h3><p>Elija ver el AOV en la Vista de renderizado (GUI) en el renderizado por lotes o en ambos.</p>
+<h3 id="color-management">Gestión del color</h3><p>Esto le permite establecer un espacio de color específico para generar imágenes renderizadas. De forma predeterminada, las imágenes de 8 bits aplican la Transformación de vista a través de este atributo (sRGB de manera predeterminada), y las imágenes de 16/32 bits aplican la Transformación de salida (que es "Sin procesar" de manera predeterminada).</p>
+
+  <div class="related-links">
+  
+    <div class="familylinks">
+      <div class="parentLink">
+        <strong translate="no" class="notranslate">Parent page:</strong> <a class="link" href="render_settings_aovs.html" data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_aovs_html.html" href="render_settings_aovs.html">AOV</a>
+      </div>
+  
+    </div>
+  
+    </div></div>
+
+    
+
+</div></div></article><div class="was-this-helpful"><div class="was-this-helpful__container" lang="en"><h3 class="was-this-helpful__title" id="title-wtih-03f3b499b6b2458c9a56a95c30cee9d1">¿Fue útil esta información?</h3><ul role="radiogroup" aria-labelledby="title-wtih-03f3b499b6b2458c9a56a95c30cee9d1" class="was-this-helpful__actions"><li role="presentation"><input type="radio" name="wtih-choice" value="true" id="radio-wtih-03f3b499b6b2458c9a56a95c30cee9d1-yes"><label class="was-this-helpful__button" for="radio-wtih-03f3b499b6b2458c9a56a95c30cee9d1-yes" tabindex="0">Sí</label></li><li role="presentation"><input type="radio" name="wtih-choice" value="false" id="radio-wtih-03f3b499b6b2458c9a56a95c30cee9d1-no"><label class="was-this-helpful__button" for="radio-wtih-03f3b499b6b2458c9a56a95c30cee9d1-no" tabindex="0">No</label></li></ul><div class="was-this-helpful__status" aria-hidden="true"></div><form class="was-this-helpful__feedback" aria-hidden="true"></form></div></div></div></div></div></div></div></section><div id="ui-footer-area"><div data-athena-component="Footer"><footer id="athena-footer" role="contentinfo">
+<div class="akn-logo"><a class="cc-logo" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener" role="presentation" title="Creative Commons License"></a>
+<p>Salvo que se indique lo contrario, este trabajo tiene la licencia<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank">Licencia Creative Commons Atribución-No Comercial-CompartirIgual 3.0 Unported</a>. Por favor consulte el<a href="https://autodesk.com/creativecommons" target="_blank">Preguntas frecuentes sobre Creative Commons de Autodesk</a>para más información.</p><nav><ul><li><a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement" target="_blank">Declaración de privacidad</a></li><li><a href="https://www.autodesk.com/company/legal-notices-trademarks" target="_blank">Avisos legales y marcas comerciales</a></li><li><a href="https://www.autodesk.com/company/license-compliance/report-noncompliance" target="_blank">Reportar incumplimiento</a></li><li><span class="copyright-notice">© 2025 Autodesk Inc. Todos los derechos reservados</span></li></ul></nav></div></footer></div></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

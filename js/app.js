@@ -9,6 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Accordion Submenu Toggles
+    const submenuHeaders = document.querySelectorAll('.sidebar .submenu-header');
+    submenuHeaders.forEach(header => {
+        header.addEventListener('click', (e) => {
+            e.preventDefault();
+            const parentNode = header.parentElement;
+            if (parentNode) {
+                parentNode.classList.toggle('open');
+            }
+        });
+    });
+
     // Force Google Translate to Spanish on load if not already
     setTimeout(() => {
         const select = document.querySelector('.goog-te-combo');
