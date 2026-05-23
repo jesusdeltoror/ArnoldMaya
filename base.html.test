@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base | Arnold Standard Surface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'es',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Toggle for Mobile -->
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        
+        <div id="google_translate_element" style="display:none;"></div>
+        
+        
+    <nav class="sidebar">
+      <h2>Arnold Docs</h2>
+      <ul class="nav-menu">
+        <li class="nav-item has-submenu open">
+          <a href="#" class="submenu-header">Standard Surface</a>
+          <ul class="submenu">
+            <li><a href="index.html" >Standard Surface</a></li>
+            <li><a href="base.html" class="active">Base</a></li>
+            <li><a href="specular.html" >Specular</a></li>
+            <li><a href="transmission.html" >Transmission</a></li>
+            <li><a href="subsurface.html" >Subsurface</a></li>
+            <li><a href="coat.html" >Coat</a></li>
+            <li><a href="sheen.html" >Sheen</a></li>
+            <li><a href="emission.html" >Emission</a></li>
+            <li><a href="thinfilm.html" >Thin Film</a></li>
+            <li><a href="geometry.html" >Geometry</a></li>
+            <li><a href="matte.html" >Matte</a></li>
+            <li><a href="aovs_id.html" >AOVs (ID)</a></li>
+            <li><a href="advanced.html" >Advanced</a></li>
+            <li><a href="bump_normal.html" >Bump and Normal Mapping</a></li>
+            <li><a href="specular_brdf.html" >Specular BRDF</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-submenu ">
+          <a href="#" class="submenu-header">Arnold Render Settings</a>
+          <ul class="submenu">
+            <li><a href="render_settings.html" >Arnold Render Settings</a></li>
+            <li><a href="render_settings_common.html" >Common (Output)</a></li>
+            
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">Arnold Renderer</a>
+              <ul class="submenu">
+                <li><a href="render_settings_arnold.html" >Arnold Renderer</a></li>
+                <li><a href="arnold_sampling.html" >Sampling</a></li>
+                <li><a href="arnold_sample_filtering.html" >Sample Filtering</a></li>
+                <li><a href="arnold_advanced.html" >Advanced</a></li>
+                <li><a href="arnold_ray_depth.html" >Ray Depth</a></li>
+                <li><a href="arnold_environment.html" >Environment</a></li>
+                <li><a href="arnold_motion_blur.html" >Motion Blur</a></li>
+                <li><a href="arnold_lights.html" >Lights</a></li>
+                <li><a href="arnold_textures.html" >Textures</a></li>
+                <li><a href="arnold_subdivision.html" >Subdivision</a></li>
+                <li><a href="arnold_imagers.html" >Imagers</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">System</a>
+              <ul class="submenu">
+                <li><a href="render_settings_system.html" >System</a></li>
+                <li><a href="system_device_selection.html" >Device Selection</a></li>
+                <li><a href="system_render_settings.html" >Render Settings</a></li>
+                <li><a href="system_maya_integration.html" >Maya Integration</a></li>
+                <li><a href="system_search_path.html" >Search Path</a></li>
+                <li><a href="system_licensing.html" >Licensing</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item has-submenu ">
+              <a href="#" class="submenu-header sub-header">AOVs</a>
+              <ul class="submenu">
+                <li><a href="render_settings_aovs.html" >AOVs</a></li>
+                <li><a href="aovs_attribute_editor.html" >The Attribute Editor</a></li>
+                <li><a href="aovs_cryptomatte.html" >Cryptomatte</a></li>
+              </ul>
+            </li>
+
+            <li><a href="render_settings_diagnostics.html" >Diagnostics</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+        
+        <main class="content">
+            <div class="content-wrapper">
+                <div id="ui-header-area">
+          <div data-athena-component="Header">
+            <header role="banner">
+              <div id="ui-header">
+                <div class="ui-product-title"><a rel="home" href="."><img src="images/product-title.png" alt=""></a>
+                </div>
+              </div>
+            </header>
+          </div>
+        </div><section id="ui-main-area" class="browser">
+<div id="ui-content-area" role="main" class=""><div data-athena-component="ContentPane"><div class="ui-content-panel" role="tabpanel" aria-hidden="false" tabindex="-1">
+<div class="ui-after-toc"></div>
+<div class="ui-back-to"></div>
+<div class="ui-before-content"></div>
+<div class="ui-content-wrap"><div data-athena-component="ContentLoader"><article itemscope="" itemtype="http://schema.org/TechArticle" class="wbh-caas-viewer" data-source="CloudHelp" data-id="arnold_user_guide_ac_standard_surface_ac_standard_base_html" data-publishdate=""><div class="caas"><div data-athena-component="Sharing"><div class="ui-widget-sharing ui-dropdown">
+<div class="ui-dropdown__trigger" tabindex="0" role="button" aria-haspopup="true">Share</div>
+<ul class="ui-dropdown__list" role="menu" hidden="hidden" aria-hidden="true" tabindex="-1">
+<li><a role="menuitem" href="mailto:?subject=Help%20%7C%20Base%20%7C%20Autodesk&amp;body=Help%20%7C%20Base%20%7C%20Autodesk%0D%0Ahttps%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html" title="Share this page via Email" data-type="email">Email</a></li>
+<li role="menuitem" tabindex="0" data-type="facebook" data-item-value="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html" title="Share this page on Facebook">Facebook</li>
+<li role="menuitem" tabindex="0" data-type="twitter" data-item-value="https://twitter.com/intent/tweet?source=webclient&amp;text=Help%20%7C%20Base%20%7C%20Autodesk&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html" title="Share this page on Twitter">Twitter</li>
+<li role="menuitem" tabindex="0" data-type="linkedin" data-item-value="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fhelp.autodesk.com%2Fview%2FARNOL%2FENU%2F%3Fguid%3Darnold_user_guide_ac_standard_surface_ac_standard_base_html&amp;source=help.autodesk.com" title="Share this page on LinkedIn">LinkedIn</li></ul></div></div><div class="caas_body">
+  <a name="top"></a>
+  
+  
+  
+
+  <div class="body_content" id="body-content">
+  
+
+
+
+
+
+<div class="head-block"><h1 itemprop="headline"> Base - Arnold User Guide</h1></div><p><a name="toc"></a></p>
+<!-- toc -->
+
+<ul>
+<li><a href="#weight" href="base.html">Weight</a></li>
+<li><a href="#surface-normal-direction" href="base.html">Surface Normal Direction</a></li>
+<li><a href="#color" href="base.html">Color</a></li>
+<li><a href="#diffuse-roughness" href="base.html">Diffuse Roughness</a></li>
+<li><a href="#metalness" href="base.html">Metalness</a></li>
+</ul>
+<!-- tocstop -->
+
+<h2 id="weight">Weight</h2><p>El peso de <strong translate="no" class="notranslate">Base Color</strong>.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/Base_Weight_0.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Weight-0o5-1.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Weight-1-2.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.5</td>
+<td>1 (default)</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="surface-normal-direction">Surface Normal Direction</h2><p>Al renderizar superficies difusas, es muy importante que las normales de la geometría apunten en la dirección correcta. En el ejemplo a continuación, puedes ver la diferencia entre normales que apuntan hacia adentro en la dirección incorrecta (lado izquierdo) frente a las que apuntan correctamente hacia afuera (lado derecho).</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/normals-reversed_maya.jpg" alt=""></td>
+<td><img src="images/normals-reversed-render.jpg" alt=""></td>
+</tr>
+<tr>
+<td>Las normales están invertidas en el lado izquierdo de la esfera</td>
+<td>El lado derecho de la esfera se renderiza correctamente</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="color">Color</h2><p><strong translate="no" class="notranslate">Base Color</strong> establece qué tan brillante es la superficie cuando se ilumina directamente con una fuente de luz blanca (intensidad al 100%). Define qué porcentaje de cada componente del espectro RGB no se absorbe cuando la luz se dispersa bajo la superficie. El metal normalmente tiene un color base negro o muy oscuro; sin embargo, el metal oxidado necesita algo de color base. Normalmente se requiere un mapa de <strong translate="no" class="notranslate">Base Color</strong>.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-Base-Color-R-3.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Color-G-4.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Color-B-5.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>rojo</td>
+<td>verde</td>
+<td>azul</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+
+
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-blocks-rough-6.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-oak-floor-7.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-sculpted-floor-board-8.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-mybricks-9.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-wood-frame-10.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-bamboo-11.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-cratered-rock-12.jpg" alt=""></td>
+</tr>
+</tbody></table></div>
+<p><sub><strong translate="no" class="notranslate">Textura de archivo diffuse -&gt; base color</strong></sub></p>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="diffuse-roughness">Diffuse Roughness</h2><p>El componente base sigue un modelo de reflexión de Oren-Nayar con rugosidad superficial. Un valor de 0.0 es comparable a una reflexión de Lambert. Valores más altos darán como resultado un aspecto de superficie más rugoso, más adecuado para materiales como hormigón, yeso o arena.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-Base-Roughness-0-13.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Roughness-0o5-14.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Base-Roughness-1-15.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>0 (default)</td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+<h2 id="metalness">Metalness</h2><p>Con <strong translate="no" class="notranslate">Metalness</strong> en 1.0, la superficie se comporta como un metal, utilizando reflexión totalmente especular y fresnel complejo.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-Metalness-0-16.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Metalness-0o5-17.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Metalness-1-18.jpeg" alt=""></td>
+</tr>
+<tr>
+<td>0 (default)</td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+
+</div>
+
+
+
+<p>Para un reflejo perfectamente nítido y parecido a un espejo, aumenta <strong translate="no" class="notranslate">Metalness</strong> a 1, y reduce <strong translate="no" class="notranslate">Specular Roughness</strong> a 0. <strong translate="no" class="notranslate">Base Weight</strong> también debe establecerse en 1.</p>
+<p>Cuando <strong translate="no" class="notranslate">Metalness</strong> está habilitado, <strong translate="no" class="notranslate">Specular Weight</strong> y <strong translate="no" class="notranslate">Specular Color</strong> solo controlan el tinte del borde, mientras que <strong translate="no" class="notranslate">Base</strong> aún se ve afectado por la rugosidad.</p>
+<p>La apariencia del metal se controla mediante los parámetros <strong translate="no" class="notranslate">Base Color</strong> (frente) y <strong translate="no" class="notranslate">Specular Color</strong> (tinte de borde). Estos se traducen automáticamente a valores físicos η y κ, para lograr el mismo aspecto pero con colores fácilmente ajustables y texturizables. A continuación se pueden encontrar algunos ejemplos de valores del mundo real para metales.</p>
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate">Base Color</th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate">Specular Color</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aluminium (Al)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-5-55-19.png" alt=""></td>
+<td>0.912 0.914 0.920</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-8-53-20.png" alt=""></td>
+<td>0.970 0.979 0.988</td>
+</tr>
+<tr>
+<td>Copper (Cu)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-8-18-21.png" alt=""></td>
+<td>0.926 0.721 0.504</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-8-37-22.png" alt=""></td>
+<td>0.996 0.957 0.823</td>
+</tr>
+<tr>
+<td>Gold (Au)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-11-14-23.png" alt=""></td>
+<td>0.944 0.776 0.373</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-11-33-24.png" alt=""></td>
+<td>0.998 0.981 0.751</td>
+</tr>
+<tr>
+<td>Iron (Fe)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-11-59-25.png" alt=""></td>
+<td>0.531 0.512 0.496</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-12-21-26.png" alt=""></td>
+<td>0.571 0.540 0.586</td>
+</tr>
+<tr>
+<td>Lead (Pb)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-12-50-27.png" alt=""></td>
+<td>0.632 0.626 0.641</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-13-10-28.png" alt=""></td>
+<td>0.803 0.808 0.862</td>
+</tr>
+<tr>
+<td>Mercury (Hg)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-13-37-29.png" alt=""></td>
+<td>0.781 0.779 0.779</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-13-59-30.png" alt=""></td>
+<td>0.879 0.910 0.941</td>
+</tr>
+<tr>
+<td>Nickel (Ni)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-14-26-31.png" alt=""></td>
+<td>0.649 0.610 0.541</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-14-46-32.png" alt=""></td>
+<td>0.797 0.801 0.789</td>
+</tr>
+<tr>
+<td>Platinum (Pt)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-16-9-33.png" alt=""></td>
+<td>0.679 0.642 0.588</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-15-52-34.png" alt=""></td>
+<td>0.785 0.789 0.784</td>
+</tr>
+<tr>
+<td>Silver (Ag)</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-16-34-35.png" alt=""></td>
+<td>0.962 0.949 0.922</td>
+<td><img src="images/ac-standard-base-image2017-2-15-10-16-50-36.png" alt=""></td>
+<td>0.999 0.998 0.998</td>
+</tr>
+</tbody></table></div>
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-aluminium1-37.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-Copper1-38.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-gold1-39.jpeg" alt=""></td>
+</tr>
+<tr>
+<td><sub><strong translate="no" class="notranslate">Aluminium</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Copper</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Gold</strong></sub></td>
+</tr>
+<tr>
+<td><img src="images/ac-standard-base-iron1-40.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-lead1-41.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-mercury2-42.jpeg" alt=""></td>
+</tr>
+<tr>
+<td><sub><strong translate="no" class="notranslate">Iron</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Lead</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Mercury</strong></sub></td>
+</tr>
+<tr>
+<td><img src="images/ac-standard-base-nickel1-43.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-platinum-44.jpeg" alt=""></td>
+<td><img src="images/ac-standard-base-silver2-45.jpeg" alt=""></td>
+</tr>
+<tr>
+<td><sub><strong translate="no" class="notranslate">Nickel</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Platinum</strong></sub></td>
+<td><sub><strong translate="no" class="notranslate">Silver</strong></sub></td>
+</tr>
+</tbody></table></div>
+<p>Los valores de <strong translate="no" class="notranslate">Metalness</strong> entre 0.0 y 1.0 pueden usarse para texturizar superficies como hierro oxidado, donde diferentes áreas de la superficie pueden tener un metal limpio más reflectante y un óxido más difuso. Se pueden conectar mapas de metalness PBR de aplicaciones como Substance Painter a este parámetro.</p>
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-metalness-texture-shaderball-46.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-metalness-1-47.jpg" alt=""></td>
+</tr>
+</tbody></table></div>
+<p><sub><strong translate="no" class="notranslate">Textura de hierro oxidado -&gt; metalness</strong></sub></p>
+
+</div>
+
+
+
+
+
+
+
+
+<div class="gallery center">
+
+
+
+<div class="ui-table-wrap"><table>
+<thead translate="no" class="notranslate">
+<tr>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+<th translate="no" class="notranslate"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="images/ac-standard-base-greasy-worn-metal-48.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-worn-painted-cement-49.jpg" alt=""></td>
+<td><img src="images/ac-standard-base-copper-rock-50.jpg" alt=""></td>
+</tr>
+<tr>
+<td>Metal desgastado grasiento</td>
+<td>Cemento pintado desgastado</td>
+<td>Roca infundida con cobre</td>
+</tr>
+</tbody></table></div>
+<p><sub><strong translate="no" class="notranslate">Shaders usando texturas de metalness</strong></sub></p>
+
+</div>
+
+
+
+<p><a href="#top" href="base.html">Back to top</a></p>
+
+  <div class="related-links">
+  
+    <div class="familylinks">
+      <div class="parentLink">
+        <strong translate="no" class="notranslate">Parent page:</strong> <a class="link" href="?guid=arnold_user_guide_ac_surface_shaders_ac_standard_surface_html" data-url="https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/arnold_user_guide_ac_surface_shaders_ac_standard_surface_html.html" href="index.html">Standard Surface</a>
+      </div>
+  
+    </div>
+  
+    </div></div>
+
+    
+
+</div></div></article></div></div></div></div></div></section>            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
